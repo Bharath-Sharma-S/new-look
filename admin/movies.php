@@ -45,7 +45,6 @@ $movies = $pdo->query('SELECT * FROM movies ORDER BY created_at DESC')->fetchAll
     <button class="btn btn-primary span-2">Save Movie</button>
 </form>
 <div class="glass-panel"><div class="section-head"><h2>Movies</h2><input class="table-search" placeholder="Search"></div><div class="responsive-table"><table><thead><tr><th>Movie</th><th>Genre</th><th>Status</th><th></th></tr></thead><tbody>
-<?php foreach ($movies as $m): ?><tr><td><?= e($m['title']) ?></td><td><?= e($m['genre']) ?></td><td><span class="pill"><?= e($m['status']) ?></span></td><td><a class="btn btn-soft" href="?edit=<?= (int)$m['id'] ?>">Edit</a> <a class="btn btn-danger" onclick="return confirm('Delete movie?')" href="?delete=<?= (int)$m['id'] ?>">Delete</a></td></tr><?php endforeach; ?>
+<?php foreach ($movies as $m): ?><tr><td><div class="table-movie"><img class="mini-poster" src="<?= e(media_url($m['poster'])) ?>" alt="<?= e($m['title']) ?>"><strong><?= e($m['title']) ?></strong></div></td><td><?= e($m['genre']) ?></td><td><span class="pill"><?= e($m['status']) ?></span></td><td><a class="btn btn-soft" href="?edit=<?= (int)$m['id'] ?>">Edit</a> <a class="btn btn-danger" onclick="return confirm('Delete movie?')" href="?delete=<?= (int)$m['id'] ?>">Delete</a></td></tr><?php endforeach; ?>
 </tbody></table></div></div></div>
 <?php require_once __DIR__ . '/../includes/admin_footer.php'; ?>
-

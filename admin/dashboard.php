@@ -15,7 +15,7 @@ $occupancy = $pdo->query("SELECT t.name, ROUND(COUNT(b.id)/(SUM(sc.seat_capacity
     <div class="stat-card"><i class="fa-solid fa-users"></i><span>Total Users</span><strong><?= (int)$totals['users'] ?></strong></div>
     <div class="stat-card"><i class="fa-solid fa-film"></i><span>Total Movies</span><strong><?= (int)$totals['movies'] ?></strong></div>
     <div class="stat-card"><i class="fa-solid fa-ticket"></i><span>Total Bookings</span><strong><?= (int)$totals['bookings'] ?></strong></div>
-    <div class="stat-card"><i class="fa-solid fa-dollar-sign"></i><span>Revenue</span><strong><?= money((float)$totals['revenue']) ?></strong></div>
+    <div class="stat-card"><i class="fa-solid fa-indian-rupee-sign"></i><span>Revenue</span><strong><?= money((float)$totals['revenue']) ?></strong></div>
 </div>
 <div class="chart-grid">
     <div class="glass-panel"><h2>Revenue Statistics</h2><canvas data-chart="line" data-labels='<?= json_encode(array_column($weekly, 'day')) ?>' data-values='<?= json_encode(array_column($weekly, 'total')) ?>'></canvas></div>
@@ -24,4 +24,3 @@ $occupancy = $pdo->query("SELECT t.name, ROUND(COUNT(b.id)/(SUM(sc.seat_capacity
     <div class="glass-panel"><h2>Peak Booking Times</h2><canvas data-chart="bar" data-labels='["Morning","Afternoon","Evening","Night"]' data-values='[12,32,54,28]'></canvas></div>
 </div>
 <?php require_once __DIR__ . '/../includes/admin_footer.php'; ?>
-

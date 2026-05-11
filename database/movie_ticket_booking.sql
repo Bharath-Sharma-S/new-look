@@ -99,6 +99,7 @@ CREATE TABLE payments (
   booking_id INT NOT NULL,
   transaction_id VARCHAR(80) NOT NULL,
   amount DECIMAL(10,2) NOT NULL,
+  currency VARCHAR(3) NOT NULL DEFAULT 'INR',
   status ENUM('Pending','Success','Failed') DEFAULT 'Success',
   payment_method VARCHAR(80) DEFAULT 'Demo Pay',
   paid_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -160,12 +161,18 @@ INSERT INTO users (name,email,password,phone,address,email_verified) VALUES
 ('Ava Sharma','ava@example.com','$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2uheWG/igi','555-0199','Cinema Avenue',1);
 
 INSERT INTO movies (title,description,cast,duration,rating,genre,language,release_date,trailer_url,status,poster,banner) VALUES
-('Neon Skyline','A detective follows encrypted clues through a rain-soaked future city where every memory can be bought.','Maya Rao, Ethan Cole, Lin Wei',138,8.8,'Sci-Fi','English','2026-04-18','https://www.youtube.com/watch?v=dQw4w9WgXcQ','Now Showing','assets/img/poster-placeholder.svg','assets/img/banner-placeholder.svg'),
-('Midnight Raaga','A gifted singer returns home for one final concert and repairs a family broken by ambition.','Anika Menon, Ravi Kapoor',126,8.4,'Drama','Hindi','2026-03-22','https://www.youtube.com/watch?v=dQw4w9WgXcQ','Now Showing','assets/img/poster-placeholder.svg','assets/img/banner-placeholder.svg'),
-('The Last Orbit','A stranded crew must choose between survival and saving a planet they have never seen.','Noah West, Sara Khan',144,9.1,'Adventure','English','2026-05-01','https://www.youtube.com/watch?v=dQw4w9WgXcQ','Now Showing','assets/img/poster-placeholder.svg','assets/img/banner-placeholder.svg'),
-('Velvet Heist','A stylish crew plans a museum robbery during the city film festival.','Iris Stone, Kabir Anand',118,8.0,'Action','Tamil','2026-02-14','https://www.youtube.com/watch?v=dQw4w9WgXcQ','Now Showing','assets/img/poster-placeholder.svg','assets/img/banner-placeholder.svg'),
-('Monsoon Letters','Two strangers exchange letters across one rainy season and discover a hidden past.','Meera Iyer, Dev Patel',112,7.9,'Romance','Malayalam','2026-06-12','https://www.youtube.com/watch?v=dQw4w9WgXcQ','Upcoming','assets/img/poster-placeholder.svg','assets/img/banner-placeholder.svg'),
-('Quantum Kitchen','A chef accidentally opens time portals through recipes and has to fix dinner before history burns.','Lena Park, Omar Diaz',104,8.2,'Comedy','English','2026-07-20','https://www.youtube.com/watch?v=dQw4w9WgXcQ','Upcoming','assets/img/poster-placeholder.svg','assets/img/banner-placeholder.svg');
+('RRR','Two legendary revolutionaries cross paths before rising against a brutal empire in a sweeping action drama.','N. T. Rama Rao Jr., Ram Charan, Alia Bhatt, Ajay Devgn',187,8.7,'Action','Telugu','2026-04-18','https://www.youtube.com/watch?v=GY4BgdUSpbE','Now Showing','https://upload.wikimedia.org/wikipedia/en/thumb/d/d7/RRR_Poster.jpg/250px-RRR_Poster.jpg','assets/img/banner-placeholder.svg'),
+('Kantara','A village guardian, land conflict, and ancient ritual collide in a rooted coastal thriller.','Rishab Shetty, Sapthami Gowda, Kishore',148,8.5,'Thriller','Kannada','2026-03-22','https://www.youtube.com/watch?v=8mrVmf239GU','Now Showing','https://upload.wikimedia.org/wikipedia/en/thumb/8/84/Kantara_poster.jpeg/250px-Kantara_poster.jpeg','assets/img/banner-placeholder.svg'),
+('Vikram','A black-ops investigator enters a violent maze of masked men, cartel secrets, and old loyalties.','Kamal Haasan, Vijay Sethupathi, Fahadh Faasil',174,8.4,'Action','Tamil','2026-05-01','https://www.youtube.com/watch?v=OKBMCL-frPU','Now Showing','https://upload.wikimedia.org/wikipedia/en/9/93/Vikram_2022_poster.jpg','assets/img/banner-placeholder.svg'),
+('K.G.F: Chapter 2','Rocky defends his empire while rivals, politics, and vengeance close in from every side.','Yash, Srinidhi Shetty, Sanjay Dutt, Raveena Tandon',168,8.3,'Action','Kannada','2026-02-14','https://www.youtube.com/watch?v=JKa05nyUmuQ','Now Showing','https://upload.wikimedia.org/wikipedia/en/thumb/d/d0/K.G.F_Chapter_2.jpg/250px-K.G.F_Chapter_2.jpg','assets/img/banner-placeholder.svg'),
+('Jawan','A jailer with a hidden past leads a daring mission against corruption and personal betrayal.','Shah Rukh Khan, Nayanthara, Vijay Sethupathi, Deepika Padukone',169,7.8,'Action','Hindi','2026-06-12','https://www.youtube.com/watch?v=MWOlnZSnXJo','Upcoming','https://upload.wikimedia.org/wikipedia/en/thumb/3/39/Jawan_film_poster.jpg/250px-Jawan_film_poster.jpg','assets/img/banner-placeholder.svg'),
+('2018','People from different walks of life fight to survive and help others during the Kerala floods.','Tovino Thomas, Kunchacko Boban, Asif Ali, Aparna Balamurali',150,8.6,'Drama','Malayalam','2026-07-20','https://www.youtube.com/watch?v=A-vH9y6Vd1Y','Upcoming','https://upload.wikimedia.org/wikipedia/en/f/fe/2018movie.jpg','assets/img/banner-placeholder.svg'),
+('Pushpa 2','A fierce smuggler expands his empire while police and rivals close in from every side.','Allu Arjun, Rashmika Mandanna, Fahadh Faasil',180,8.2,'Action','Telugu','2026-05-18','https://www.youtube.com/watch?v=1kVK0MZlbI4','Now Showing','https://upload.wikimedia.org/wikipedia/en/1/11/Pushpa_2-_The_Rule.jpg','assets/img/banner-placeholder.svg'),
+('Leo','A quiet cafe owner is pulled into a violent past when a ruthless gang begins hunting him.','Vijay, Trisha, Sanjay Dutt, Arjun Sarja',164,8.1,'Action','Tamil','2026-05-20','https://www.youtube.com/watch?v=Po3jStA673E','Now Showing','https://upload.wikimedia.org/wikipedia/en/7/75/Leo_%282023_Indian_film%29.jpg','assets/img/banner-placeholder.svg'),
+('Pathaan','An exiled agent returns for a high-speed mission against a global threat.','Shah Rukh Khan, Deepika Padukone, John Abraham',146,7.9,'Action','Hindi','2026-05-22','https://www.youtube.com/watch?v=vqu4z34wENw','Now Showing','https://upload.wikimedia.org/wikipedia/en/c/c3/Pathaan_film_poster.jpg','assets/img/banner-placeholder.svg'),
+('Drishyam 2','A family man protects his loved ones as an old investigation quietly reopens.','Ajay Devgn, Tabu, Shriya Saran, Akshaye Khanna',140,8.2,'Thriller','Hindi','2026-05-24','https://www.youtube.com/watch?v=cxA2y9Tgl7o','Now Showing','https://upload.wikimedia.org/wikipedia/en/9/9e/Drishyam_2_2022_film_poster.jpg','assets/img/banner-placeholder.svg'),
+('Master','A troubled professor takes on a juvenile home controlled by a powerful criminal network.','Vijay, Vijay Sethupathi, Malavika Mohanan',179,7.8,'Action','Tamil','2026-05-26','https://www.youtube.com/watch?v=UTiXQcrLlv4','Now Showing','https://upload.wikimedia.org/wikipedia/en/5/53/Master_2021_poster.jpg','assets/img/banner-placeholder.svg'),
+('Baahubali 2','A prince discovers his lineage and rises to reclaim a kingdom built on loyalty and betrayal.','Prabhas, Rana Daggubati, Anushka Shetty, Ramya Krishnan',167,8.6,'Adventure','Telugu','2026-05-28','https://www.youtube.com/watch?v=G62HrubdD6o','Now Showing','https://upload.wikimedia.org/wikipedia/en/thumb/9/93/Baahubali_2_The_Conclusion_poster.jpg/250px-Baahubali_2_The_Conclusion_poster.jpg','assets/img/banner-placeholder.svg');
 
 INSERT INTO theaters (name,location,screens,seat_capacity) VALUES
 ('Galaxy Multiplex','Downtown',3,240),
@@ -176,13 +183,13 @@ INSERT INTO screens (theater_id,name,seat_capacity) VALUES
 (1,'Screen 1',80),(1,'Screen 2',80),(1,'Screen 3',80),(2,'Gold Screen',80),(2,'Premier Screen',80),(3,'IMAX Hall',90),(3,'Classic Hall',90);
 
 INSERT INTO showtimes (movie_id,theater_id,screen_id,show_date,show_time,price) VALUES
-(1,1,1,CURDATE(),'10:30:00',10.00),(1,1,2,CURDATE(),'19:30:00',14.00),(2,2,4,CURDATE(),'18:00:00',12.00),(3,3,6,CURDATE(),'21:00:00',16.00),(4,1,3,DATE_ADD(CURDATE(), INTERVAL 1 DAY),'16:30:00',11.00),(5,2,5,DATE_ADD(CURDATE(), INTERVAL 20 DAY),'19:00:00',13.00);
+(1,1,1,CURDATE(),'10:30:00',180.00),(1,1,2,CURDATE(),'19:30:00',260.00),(2,2,4,CURDATE(),'18:00:00',220.00),(3,3,6,CURDATE(),'21:00:00',300.00),(4,1,3,DATE_ADD(CURDATE(), INTERVAL 1 DAY),'16:30:00',200.00),(5,2,5,DATE_ADD(CURDATE(), INTERVAL 20 DAY),'19:00:00',240.00),(7,1,1,CURDATE(),'13:15:00',240.00),(8,1,2,CURDATE(),'20:15:00',260.00),(9,2,4,CURDATE(),'15:45:00',220.00),(10,2,5,CURDATE(),'21:30:00',230.00),(11,3,6,DATE_ADD(CURDATE(), INTERVAL 1 DAY),'18:30:00',280.00),(12,3,7,DATE_ADD(CURDATE(), INTERVAL 1 DAY),'19:45:00',300.00);
 
 INSERT INTO bookings (user_id,showtime_id,seat_number,amount,status) VALUES
-(1,1,'A1',10.00,'Paid'),(1,1,'A2',10.00,'Paid'),(2,2,'C5',14.00,'Paid'),(2,3,'D4',12.00,'Paid');
+(1,1,'A1',180.00,'Paid'),(1,1,'A2',180.00,'Paid'),(2,2,'C5',260.00,'Paid'),(2,3,'D4',220.00,'Paid');
 
-INSERT INTO payments (booking_id,transaction_id,amount,status,payment_method) VALUES
-(1,'TXNDEMO001',10.00,'Success','Demo Pay'),(2,'TXNDEMO001',10.00,'Success','Demo Pay'),(3,'TXNDEMO002',14.00,'Success','Demo Pay'),(4,'TXNDEMO003',12.00,'Success','Demo Pay');
+INSERT INTO payments (booking_id,transaction_id,amount,currency,status,payment_method) VALUES
+(1,'TXNDEMO001',180.00,'INR','Success','Demo Pay'),(2,'TXNDEMO001',180.00,'INR','Success','Demo Pay'),(3,'TXNDEMO002',260.00,'INR','Success','Demo Pay'),(4,'TXNDEMO003',220.00,'INR','Success','Demo Pay');
 
 INSERT INTO movie_reviews (movie_id,user_id,rating,review) VALUES
 (1,1,5,'Premium visuals and a fast booking experience.'),(3,2,5,'Loved the space scenes and sound design.');

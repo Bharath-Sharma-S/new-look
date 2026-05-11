@@ -1,0 +1,1961 @@
+{\rtf1\ansi\deff0{\fonttbl{\f0 Calibri;}{\f1 Courier New;}}\paperw12240\paperh15840\margl2160\margr1440\margt1440\margb1440
+\pard\plain\f0\fs28\b index.php\par
+\pard\plain\f1\fs14 <?php\par
+\pard\plain\f1\fs14 $title = 'ShowPulse - Movie Ticket Booking';\par
+\pard\plain\f1\fs14 require_once 'includes/header.php';\par
+\pard\plain\f1\fs14 $featured = $pdo->query("SELECT * FROM movies WHERE status='Now Showing' ORDER BY rating DESC L\par
+\pard\plain\f1\fs14 IMIT 6")->fetchAll();\par
+\pard\plain\f1\fs14 $upcoming = $pdo->query("SELECT * FROM movies WHERE status='Upcoming' ORDER BY release_date LIM\par
+\pard\plain\f1\fs14 IT 4")->fetchAll();\par
+\pard\plain\f1\fs14 ?>\par
+\pard\plain\f1\fs14 <section class="hero">\par
+\pard\plain\f1\fs14     <div class="hero-slider" data-hero-slider>\par
+\pard\plain\f1\fs14         <?php foreach ($featured as $movie): ?>\par
+\pard\plain\f1\fs14             <div class="hero-slide" style="background-image:linear-gradient(90deg,rgba(5,8,7,.9\par
+\pard\plain\f1\fs14 6),rgba(5,8,7,.72),rgba(5,8,7,.38)),url('<?= e(media_url($movie['banner'])) ?>')">\par
+\pard\plain\f1\fs14                 <div class="hero-content">\par
+\pard\plain\f1\fs14                     <span class="eyebrow">Showtime network online</span>\par
+\pard\plain\f1\fs14                     <h1><?= e($movie['title']) ?></h1>\par
+\pard\plain\f1\fs14                     <p><?= e(substr($movie['description'], 0, 170)) ?>...</p>\par
+\pard\plain\f1\fs14                     <div class="hero-actions">\par
+\pard\plain\f1\fs14                         <a class="btn btn-primary" href="movie.php?id=<?= (int)$movie['id'] ?>"\par
+\pard\plain\f1\fs14 ><i class="fa-solid fa-ticket"></i> Book Tickets</a>\par
+\pard\plain\f1\fs14                         <a class="btn btn-glass" href="<?= e($movie['trailer_url']) ?>" target=\par
+\pard\plain\f1\fs14 "_blank"><i class="fa-brands fa-youtube"></i> Trailer</a>\par
+\pard\plain\f1\fs14                     </div>\par
+\pard\plain\f1\fs14                 </div>\par
+\pard\plain\f1\fs14                 <div class="hero-terminal">\par
+\pard\plain\f1\fs14                     <div class="terminal-top"><i class="terminal-dot"></i><i class="terminal-do\par
+\pard\plain\f1\fs14 t"></i><i class="terminal-dot"></i><span>booking-session.sql</span></div>\par
+\pard\plain\f1\fs14                     <div class="terminal-body">\par
+\pard\plain\f1\fs14                         <div><span>cine=&gt;</span> SELECT seats FROM showtimes;</div>\par
+\pard\plain\f1\fs14                         <div class="dim">movie: <?= e($movie['title']) ?></div>\par
+\pard\plain\f1\fs14                         <div class="dim">status: synced / payment: simulated</div>\par
+\pard\plain\f1\fs14                         <div class="terminal-meter"><i></i></div>\par
+\pard\plain\f1\fs14                         <div><b><?= e($movie['rating']) ?>/10</b> rating / <b><?= e($movie['dur\par
+\pard\plain\f1\fs14 ation']) ?> min</b> runtime</div>\par
+\pard\plain\f1\fs14                         <div><span>ready.</span> choose theater, select seats, confirm.</div>\par
+\pard\plain\f1\fs14                     </div>\par
+\pard\plain\f1\fs14                 </div>\par
+\pard\plain\f1\fs14             </div>\par
+\pard\plain\f1\fs14         <?php endforeach; ?>\par
+\pard\plain\f1\fs14     </div>\par
+\pard\plain\f1\fs14 </section>\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14 <section class="section">\par
+\page
+\pard\plain\f1\fs14     <div class="section-head">\par
+\pard\plain\f1\fs14         <div><span class="eyebrow">Trending</span><h2>Popular Movies</h2></div>\par
+\pard\plain\f1\fs14         <a href="movies.php" class="btn btn-soft">View All</a>\par
+\pard\plain\f1\fs14     </div>\par
+\pard\plain\f1\fs14     <div class="movie-grid">\par
+\pard\plain\f1\fs14         <?php foreach ($featured as $movie): ?>\par
+\pard\plain\f1\fs14             <article class="movie-card">\par
+\pard\plain\f1\fs14                 <img src="<?= e(media_url($movie['poster'])) ?>" alt="<?= e($movie['title']) ?>\par
+\pard\plain\f1\fs14 ">\par
+\pard\plain\f1\fs14                 <div class="movie-card-body">\par
+\pard\plain\f1\fs14                     <span><?= e($movie['genre']) ?> / <?= e($movie['language']) ?></span>\par
+\pard\plain\f1\fs14                     <h3><?= e($movie['title']) ?></h3>\par
+\pard\plain\f1\fs14                     <div class="rating"><i class="fa-solid fa-star"></i> <?= e($movie['rating']\par
+\pard\plain\f1\fs14 ) ?>/10</div>\par
+\pard\plain\f1\fs14                     <a href="movie.php?id=<?= (int)$movie['id'] ?>" class="btn btn-primary full\par
+\pard\plain\f1\fs14 ">Book Now</a>\par
+\pard\plain\f1\fs14                 </div>\par
+\pard\plain\f1\fs14             </article>\par
+\pard\plain\f1\fs14         <?php endforeach; ?>\par
+\pard\plain\f1\fs14     </div>\par
+\pard\plain\f1\fs14 </section>\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14 <section class="section alt-band">\par
+\pard\plain\f1\fs14     <div class="section-head"><div><span class="eyebrow">Soon</span><h2>Upcoming Movies</h2></d\par
+\pard\plain\f1\fs14 iv></div>\par
+\pard\plain\f1\fs14     <div class="carousel">\par
+\pard\plain\f1\fs14         <?php foreach ($upcoming as $movie): ?>\par
+\pard\plain\f1\fs14             <a class="upcoming" href="movie.php?id=<?= (int)$movie['id'] ?>">\par
+\pard\plain\f1\fs14                 <img src="<?= e(media_url($movie['banner'])) ?>" alt="<?= e($movie['title']) ?>\par
+\pard\plain\f1\fs14 ">\par
+\pard\plain\f1\fs14                 <div><strong><?= e($movie['title']) ?></strong><span><?= e(date('M d, Y', strto\par
+\pard\plain\f1\fs14 time($movie['release_date']))) ?></span></div>\par
+\pard\plain\f1\fs14             </a>\par
+\pard\plain\f1\fs14         <?php endforeach; ?>\par
+\pard\plain\f1\fs14     </div>\par
+\pard\plain\f1\fs14 </section>\par
+\pard\plain\f1\fs14 <?php require_once 'includes/footer.php'; ?>\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14  \par
+\pard\plain\f0\fs28\b login.php\par
+\pard\plain\f1\fs14 <?php\par
+\pard\plain\f1\fs14 $title = 'Login';\par
+\pard\plain\f1\fs14 require_once 'includes/header.php';\par
+\pard\plain\f1\fs14 if ($_SERVER['REQUEST_METHOD'] === 'POST') \{\par
+\page
+\pard\plain\f1\fs14     $stmt = $pdo->prepare('SELECT * FROM users WHERE email = ?');\par
+\pard\plain\f1\fs14     $stmt->execute([trim($_POST['email'] ?? '')]);\par
+\pard\plain\f1\fs14     $userRow = $stmt->fetch();\par
+\pard\plain\f1\fs14     if ($userRow && (int)$userRow['is_banned'] === 0 && password_verify($_POST['password'] ?? '\par
+\pard\plain\f1\fs14 ', $userRow['password'])) \{\par
+\pard\plain\f1\fs14         $_SESSION['user_id'] = (int)$userRow['id'];\par
+\pard\plain\f1\fs14         log_activity('User login', null, (int)$userRow['id']);\par
+\pard\plain\f1\fs14         redirect('index.php');\par
+\pard\plain\f1\fs14     \}\par
+\pard\plain\f1\fs14     flash('error', 'Invalid credentials or account banned.');\par
+\pard\plain\f1\fs14 \}\par
+\pard\plain\f1\fs14 ?>\par
+\pard\plain\f1\fs14 <section class="auth-wrap">\par
+\pard\plain\f1\fs14     <form method="post" class="auth-card">\par
+\pard\plain\f1\fs14         <span class="eyebrow">Welcome back</span><h1>Login to ShowPulse</h1>\par
+\pard\plain\f1\fs14         <label>Email<input type="email" name="email" required></label>\par
+\pard\plain\f1\fs14         <label>Password<input type="password" name="password" required></label>\par
+\pard\plain\f1\fs14         <button class="btn btn-primary full">Login</button>\par
+\pard\plain\f1\fs14         <p><a href="forgot-password.php">Forgot password?</a> \u8226? <a href="register.php">Create a\par
+\pard\plain\f1\fs14 ccount</a></p>\par
+\pard\plain\f1\fs14     </form>\par
+\pard\plain\f1\fs14 </section>\par
+\pard\plain\f1\fs14 <?php require_once 'includes/footer.php'; ?>\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14  \par
+\pard\plain\f0\fs28\b register.php\par
+\pard\plain\f1\fs14 <?php\par
+\pard\plain\f1\fs14 $title = 'Register';\par
+\pard\plain\f1\fs14 require_once 'includes/header.php';\par
+\pard\plain\f1\fs14 if ($_SERVER['REQUEST_METHOD'] === 'POST') \{\par
+\pard\plain\f1\fs14     $name = trim($_POST['name'] ?? '');\par
+\pard\plain\f1\fs14     $email = trim($_POST['email'] ?? '');\par
+\pard\plain\f1\fs14     $password = $_POST['password'] ?? '';\par
+\pard\plain\f1\fs14     if ($name && filter_var($email, FILTER_VALIDATE_EMAIL) && strlen($password) >= 6) \{\par
+\pard\plain\f1\fs14         $stmt = $pdo->prepare('SELECT id FROM users WHERE email = ?');\par
+\pard\plain\f1\fs14         $stmt->execute([$email]);\par
+\pard\plain\f1\fs14         if ($stmt->fetch()) \{\par
+\pard\plain\f1\fs14             flash('error', 'Email already registered.');\par
+\pard\plain\f1\fs14         \} else \{\par
+\pard\plain\f1\fs14             $stmt = $pdo->prepare('INSERT INTO users (name, email, password, email_verified) VA\par
+\pard\plain\f1\fs14 LUES (?, ?, ?, 1)');\par
+\pard\plain\f1\fs14             $stmt->execute([$name, $email, password_hash($password, PASSWORD_DEFAULT)]);\par
+\pard\plain\f1\fs14             $_SESSION['user_id'] = (int)$pdo->lastInsertId();\par
+\pard\plain\f1\fs14             log_activity('New user registration', null, $_SESSION['user_id']);\par
+\page
+\pard\plain\f1\fs14             redirect('profile.php');\par
+\pard\plain\f1\fs14         \}\par
+\pard\plain\f1\fs14     \} else \{\par
+\pard\plain\f1\fs14         flash('error', 'Enter a valid name, email, and 6 character password.');\par
+\pard\plain\f1\fs14     \}\par
+\pard\plain\f1\fs14 \}\par
+\pard\plain\f1\fs14 ?>\par
+\pard\plain\f1\fs14 <section class="auth-wrap">\par
+\pard\plain\f1\fs14     <form method="post" class="auth-card">\par
+\pard\plain\f1\fs14         <span class="eyebrow">Create account</span><h1>Start booking in seconds</h1>\par
+\pard\plain\f1\fs14         <label>Name<input name="name" required></label>\par
+\pard\plain\f1\fs14         <label>Email<input type="email" name="email" required></label>\par
+\pard\plain\f1\fs14         <label>Password<input type="password" name="password" minlength="6" required></label>\par
+\pard\plain\f1\fs14         <button class="btn btn-primary full">Register</button>\par
+\pard\plain\f1\fs14         <p>Already have an account? <a href="login.php">Login</a></p>\par
+\pard\plain\f1\fs14     </form>\par
+\pard\plain\f1\fs14 </section>\par
+\pard\plain\f1\fs14 <?php require_once 'includes/footer.php'; ?>\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14  \par
+\pard\plain\f0\fs28\b forgot-password.php\par
+\pard\plain\f1\fs14 <?php\par
+\pard\plain\f1\fs14 $title = 'Forgot Password';\par
+\pard\plain\f1\fs14 require_once 'includes/header.php';\par
+\pard\plain\f1\fs14 if ($_SERVER['REQUEST_METHOD'] === 'POST') \{\par
+\pard\plain\f1\fs14     flash('success', 'Demo reset link generated. In production, send the email template from in\par
+\pard\plain\f1\fs14 cludes/email-template.html.');\par
+\pard\plain\f1\fs14 \}\par
+\pard\plain\f1\fs14 ?>\par
+\pard\plain\f1\fs14 <section class="auth-wrap"><form method="post" class="auth-card">\par
+\pard\plain\f1\fs14     <span class="eyebrow">Password help</span><h1>Reset your password</h1>\par
+\pard\plain\f1\fs14     <label>Email<input type="email" name="email" required></label>\par
+\pard\plain\f1\fs14     <button class="btn btn-primary full">Send Reset Link</button>\par
+\pard\plain\f1\fs14 </form></section>\par
+\pard\plain\f1\fs14 <?php require_once 'includes/footer.php'; ?>\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14  \par
+\pard\plain\f0\fs28\b logout.php\par
+\pard\plain\f1\fs14 <?php\par
+\pard\plain\f1\fs14 require_once 'includes/functions.php';\par
+\pard\plain\f1\fs14 session_destroy();\par
+\page
+\pard\plain\f1\fs14 redirect('index.php');\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14  \par
+\pard\plain\f0\fs28\b movies.php\par
+\pard\plain\f1\fs14 <?php\par
+\pard\plain\f1\fs14 $title = 'Browse Movies';\par
+\pard\plain\f1\fs14 require_once 'includes/header.php';\par
+\pard\plain\f1\fs14 $genres = $pdo->query('SELECT DISTINCT genre FROM movies ORDER BY genre')->fetchAll();\par
+\pard\plain\f1\fs14 $languages = $pdo->query('SELECT DISTINCT language FROM movies ORDER BY language')->fetchAll();\par
+\pard\plain\f1\fs14 ?>\par
+\pard\plain\f1\fs14 <section class="page-head">\par
+\pard\plain\f1\fs14     <span class="eyebrow">Explore</span><h1>Find your next show</h1>\par
+\pard\plain\f1\fs14     <div class="filters">\par
+\pard\plain\f1\fs14         <input id="movieSearch" placeholder="Search movies, cast, genre...">\par
+\pard\plain\f1\fs14         <select id="genreFilter"><option value="">All genres</option><?php foreach ($genres as \par
+\pard\plain\f1\fs14 $g): ?><option><?= e($g['genre']) ?></option><?php endforeach; ?></select>\par
+\pard\plain\f1\fs14         <select id="languageFilter"><option value="">All languages</option><?php foreach ($lang\par
+\pard\plain\f1\fs14 uages as $l): ?><option><?= e($l['language']) ?></option><?php endforeach; ?></select>\par
+\pard\plain\f1\fs14     </div>\par
+\pard\plain\f1\fs14 </section>\par
+\pard\plain\f1\fs14 <section class="section"><div class="movie-grid" id="movieResults"></div></section>\par
+\pard\plain\f1\fs14 <?php require_once 'includes/footer.php'; ?>\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14  \par
+\pard\plain\f0\fs28\b movie.php\par
+\pard\plain\f1\fs14 <?php\par
+\pard\plain\f1\fs14 $title = 'Movie Details';\par
+\pard\plain\f1\fs14 require_once 'includes/header.php';\par
+\pard\plain\f1\fs14 $id = (int)($_GET['id'] ?? 0);\par
+\pard\plain\f1\fs14 $stmt = $pdo->prepare('SELECT * FROM movies WHERE id = ?');\par
+\pard\plain\f1\fs14 $stmt->execute([$id]);\par
+\pard\plain\f1\fs14 $movie = $stmt->fetch();\par
+\pard\plain\f1\fs14 if (!$movie) redirect('movies.php');\par
+\pard\plain\f1\fs14 $showStmt = $pdo->prepare('SELECT s.*, t.name theater, t.location, sc.name screen FROM showtime\par
+\pard\plain\f1\fs14 s s JOIN theaters t ON t.id=s.theater_id JOIN screens sc ON sc.id=s.screen_id WHERE s.movie_id=\par
+\pard\plain\f1\fs14 ? AND s.show_date >= CURDATE() ORDER BY s.show_date, s.show_time');\par
+\pard\plain\f1\fs14 $showStmt->execute([$id]);\par
+\pard\plain\f1\fs14 $showtimes = $showStmt->fetchAll();\par
+\pard\plain\f1\fs14 $reviews = $pdo->prepare('SELECT r.*, u.name FROM movie_reviews r JOIN users u ON u.id=r.user_i\par
+\pard\plain\f1\fs14 d WHERE r.movie_id=? ORDER BY r.created_at DESC');\par
+\pard\plain\f1\fs14 $reviews->execute([$id]);\par
+\page
+\pard\plain\f1\fs14 ?>\par
+\pard\plain\f1\fs14 <section class="movie-detail-hero" style="background-image:linear-gradient(90deg,rgba(5,8,7,.94\par
+\pard\plain\f1\fs14 ),rgba(5,8,7,.35)),url('<?= e(media_url($movie['banner'])) ?>')">\par
+\pard\plain\f1\fs14     <img src="<?= e(media_url($movie['poster'])) ?>" alt="<?= e($movie['title']) ?>">\par
+\pard\plain\f1\fs14     <div>\par
+\pard\plain\f1\fs14         <span class="eyebrow"><?= e($movie['status']) ?></span>\par
+\pard\plain\f1\fs14         <h1><?= e($movie['title']) ?></h1>\par
+\pard\plain\f1\fs14         <p><?= e($movie['description']) ?></p>\par
+\pard\plain\f1\fs14         <div class="meta-row">\par
+\pard\plain\f1\fs14             <span><i class="fa-solid fa-star"></i> <?= e($movie['rating']) ?></span><span><?= e\par
+\pard\plain\f1\fs14 ($movie['duration']) ?> min</span><span><?= e($movie['genre']) ?></span><span><?= e($movie['lan\par
+\pard\plain\f1\fs14 guage']) ?></span>\par
+\pard\plain\f1\fs14         </div>\par
+\pard\plain\f1\fs14         <p><strong>Cast:</strong> <?= e($movie['cast']) ?></p>\par
+\pard\plain\f1\fs14         <a class="btn btn-glass" href="<?= e($movie['trailer_url']) ?>" target="_blank"><i clas\par
+\pard\plain\f1\fs14 s="fa-brands fa-youtube"></i> Watch Trailer</a>\par
+\pard\plain\f1\fs14         <?php if (is_logged_in()): ?><button class="btn btn-soft" data-favorite="<?= (int)$movi\par
+\pard\plain\f1\fs14 e['id'] ?>"><i class="fa-solid fa-heart"></i> Favorite</button><?php endif; ?>\par
+\pard\plain\f1\fs14     </div>\par
+\pard\plain\f1\fs14 </section>\par
+\pard\plain\f1\fs14 <section class="section two-col">\par
+\pard\plain\f1\fs14     <div>\par
+\pard\plain\f1\fs14         <div class="section-head"><h2>Choose Showtime</h2></div>\par
+\pard\plain\f1\fs14         <div class="showtime-list">\par
+\pard\plain\f1\fs14             <?php foreach ($showtimes as $show): ?>\par
+\pard\plain\f1\fs14                 <a class="showtime-card" href="book.php?showtime_id=<?= (int)$show['id'] ?>">\par
+\pard\plain\f1\fs14                     <strong><?= e($show['theater']) ?></strong><span><?= e($show['location']) ?\par
+\pard\plain\f1\fs14 > \u8226? <?= e($show['screen']) ?></span>\par
+\pard\plain\f1\fs14                     <b><?= e(date('M d', strtotime($show['show_date']))) ?> at <?= e(date('h:i \par
+\pard\plain\f1\fs14 A', strtotime($show['show_time']))) ?> \u8226? <?= money((float)$show['price']) ?></b>\par
+\pard\plain\f1\fs14                 </a>\par
+\pard\plain\f1\fs14             <?php endforeach; ?>\par
+\pard\plain\f1\fs14             <?php if (!$showtimes): ?><p class="muted">No active showtimes yet.</p><?php endif;\par
+\pard\plain\f1\fs14  ?>\par
+\pard\plain\f1\fs14         </div>\par
+\pard\plain\f1\fs14     </div>\par
+\pard\plain\f1\fs14     <div class="glass-panel">\par
+\pard\plain\f1\fs14         <h2>Reviews</h2>\par
+\pard\plain\f1\fs14         <?php if (is_logged_in()): ?>\par
+\pard\plain\f1\fs14         <form action="api/review.php" method="post" class="review-form">\par
+\pard\plain\f1\fs14             <input type="hidden" name="movie_id" value="<?= (int)$movie['id'] ?>">\par
+\pard\plain\f1\fs14             <select name="rating"><option>5</option><option>4</option><option>3</option><option\par
+\pard\plain\f1\fs14 >2</option><option>1</option></select>\par
+\pard\plain\f1\fs14             <textarea name="review" placeholder="Share your review" required></textarea>\par
+\pard\plain\f1\fs14             <button class="btn btn-primary">Post Review</button>\par
+\page
+\pard\plain\f1\fs14         </form>\par
+\pard\plain\f1\fs14         <?php endif; ?>\par
+\pard\plain\f1\fs14         <?php foreach ($reviews->fetchAll() as $review): ?>\par
+\pard\plain\f1\fs14             <div class="review"><strong><?= e($review['name']) ?></strong><span><?= str_repeat(\par
+\pard\plain\f1\fs14 '\u9733?', (int)$review['rating']) ?></span><p><?= e($review['review']) ?></p></div>\par
+\pard\plain\f1\fs14         <?php endforeach; ?>\par
+\pard\plain\f1\fs14     </div>\par
+\pard\plain\f1\fs14 </section>\par
+\pard\plain\f1\fs14 <?php require_once 'includes/footer.php'; ?>\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14  \par
+\pard\plain\f0\fs28\b book.php\par
+\pard\plain\f1\fs14 <?php\par
+\pard\plain\f1\fs14 $title = 'Select Seats';\par
+\pard\plain\f1\fs14 require_once 'includes/header.php';\par
+\pard\plain\f1\fs14 require_user();\par
+\pard\plain\f1\fs14 $showtimeId = (int)($_GET['showtime_id'] ?? 0);\par
+\pard\plain\f1\fs14 $stmt = $pdo->prepare('SELECT s.*, m.title movie, m.poster, t.name theater, sc.name screen, sc.\par
+\pard\plain\f1\fs14 seat_capacity FROM showtimes s JOIN movies m ON m.id=s.movie_id JOIN theaters t ON t.id=s.theat\par
+\pard\plain\f1\fs14 er_id JOIN screens sc ON sc.id=s.screen_id WHERE s.id=?');\par
+\pard\plain\f1\fs14 $stmt->execute([$showtimeId]);\par
+\pard\plain\f1\fs14 $show = $stmt->fetch();\par
+\pard\plain\f1\fs14 if (!$show) redirect('movies.php');\par
+\pard\plain\f1\fs14 $takenStmt = $pdo->prepare("SELECT seat_number FROM bookings WHERE showtime_id=? AND status IN \par
+\pard\plain\f1\fs14 ('Confirmed','Paid')");\par
+\pard\plain\f1\fs14 $takenStmt->execute([$showtimeId]);\par
+\pard\plain\f1\fs14 $taken = array_column($takenStmt->fetchAll(), 'seat_number');\par
+\pard\plain\f1\fs14 ?>\par
+\pard\plain\f1\fs14 <section class="booking-layout">\par
+\pard\plain\f1\fs14     <div class="seat-panel">\par
+\pard\plain\f1\fs14         <span class="eyebrow">Seat selection</span><h1><?= e($show['movie']) ?></h1>\par
+\pard\plain\f1\fs14         <p><?= e($show['theater']) ?> \u8226? <?= e($show['screen']) ?> \u8226? <?= e($show['show_date']) ?\par
+\pard\plain\f1\fs14 > <?= e(date('h:i A', strtotime($show['show_time']))) ?></p>\par
+\pard\plain\f1\fs14         <div class="screen">SCREEN</div>\par
+\pard\plain\f1\fs14         <form method="post" action="payment.php" id="seatForm">\par
+\pard\plain\f1\fs14             <input type="hidden" name="showtime_id" value="<?= (int)$showtimeId ?>">\par
+\pard\plain\f1\fs14             <input type="hidden" name="seats" id="selectedSeats">\par
+\pard\plain\f1\fs14             <div class="seats">\par
+\pard\plain\f1\fs14                 <?php for ($r = 0; $r < 8; $r++): $row = chr(65 + $r); ?>\par
+\pard\plain\f1\fs14                     <?php for ($c = 1; $c <= 10; $c++): $seat = $row . $c; ?>\par
+\pard\plain\f1\fs14                         <button type="button" class="seat <?= in_array($seat, $taken, true) ? '\par
+\pard\plain\f1\fs14 taken' : '' ?>" data-seat="<?= e($seat) ?>" <?= in_array($seat, $taken, true) ? 'disabled' : ''\par
+\pard\plain\f1\fs14  ?>><?= e($seat) ?></button>\par
+\pard\plain\f1\fs14                     <?php endfor; ?>\par
+\page
+\pard\plain\f1\fs14                 <?php endfor; ?>\par
+\pard\plain\f1\fs14             </div>\par
+\pard\plain\f1\fs14             <div class="booking-summary">\par
+\pard\plain\f1\fs14                 <span>Selected: <strong id="seatText">None</strong></span>\par
+\pard\plain\f1\fs14                 <span>Total: <strong id="totalPrice" data-price="<?= (float)$show['price'] ?>">\par
+\pard\plain\f1\fs14 <?= money(0) ?></strong></span>\par
+\pard\plain\f1\fs14                 <button class="btn btn-primary" id="payBtn" disabled>Pay Now</button>\par
+\pard\plain\f1\fs14             </div>\par
+\pard\plain\f1\fs14         </form>\par
+\pard\plain\f1\fs14     </div>\par
+\pard\plain\f1\fs14     <img class="booking-poster" src="<?= e(media_url($show['poster'])) ?>" alt="">\par
+\pard\plain\f1\fs14 </section>\par
+\pard\plain\f1\fs14 <?php require_once 'includes/footer.php'; ?>\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14  \par
+\pard\plain\f0\fs28\b payment.php\par
+\pard\plain\f1\fs14 <?php\par
+\pard\plain\f1\fs14 require_once 'includes/functions.php';\par
+\pard\plain\f1\fs14 require_user();\par
+\pard\plain\f1\fs14 if ($_SERVER['REQUEST_METHOD'] !== 'POST') redirect('movies.php');\par
+\pard\plain\f1\fs14 $showtimeId = (int)($_POST['showtime_id'] ?? 0);\par
+\pard\plain\f1\fs14 $seats = array_filter(array_map('trim', explode(',', $_POST['seats'] ?? '')));\par
+\pard\plain\f1\fs14 if (!$showtimeId || !$seats) redirect('movies.php');\par
+\pard\plain\f1\fs14 $stmt = $pdo->prepare('SELECT s.*, m.title movie, t.name theater FROM showtimes s JOIN movies m\par
+\pard\plain\f1\fs14  ON m.id=s.movie_id JOIN theaters t ON t.id=s.theater_id WHERE s.id=?');\par
+\pard\plain\f1\fs14 $stmt->execute([$showtimeId]);\par
+\pard\plain\f1\fs14 $show = $stmt->fetch();\par
+\pard\plain\f1\fs14 if (!$show) redirect('movies.php');\par
+\pard\plain\f1\fs14 $pdo->beginTransaction();\par
+\pard\plain\f1\fs14 $bookingIds = [];\par
+\pard\plain\f1\fs14 $transaction = 'TXN' . strtoupper(bin2hex(random_bytes(5)));\par
+\pard\plain\f1\fs14 foreach ($seats as $seat) \{\par
+\pard\plain\f1\fs14     $check = $pdo->prepare("SELECT id FROM bookings WHERE showtime_id=? AND seat_number=? AND s\par
+\pard\plain\f1\fs14 tatus IN ('Confirmed','Paid')");\par
+\pard\plain\f1\fs14     $check->execute([$showtimeId, $seat]);\par
+\pard\plain\f1\fs14     if ($check->fetch()) continue;\par
+\pard\plain\f1\fs14     $stmt = $pdo->prepare('INSERT INTO bookings (user_id, showtime_id, seat_number, amount, sta\par
+\pard\plain\f1\fs14 tus) VALUES (?, ?, ?, ?, "Paid")');\par
+\pard\plain\f1\fs14     $stmt->execute([$_SESSION['user_id'], $showtimeId, $seat, $show['price']]);\par
+\pard\plain\f1\fs14     $bookingId = (int)$pdo->lastInsertId();\par
+\pard\plain\f1\fs14     $bookingIds[] = $bookingId;\par
+\pard\plain\f1\fs14     $pay = $pdo->prepare('INSERT INTO payments (booking_id, transaction_id, amount, status, pay\par
+\pard\plain\f1\fs14 ment_method) VALUES (?, ?, ?, "Success", "Demo Pay")');\par
+\pard\plain\f1\fs14     $pay->execute([$bookingId, $transaction, $show['price']]);\par
+\page
+\pard\plain\f1\fs14 \}\par
+\pard\plain\f1\fs14 $note = $pdo->prepare('INSERT INTO notifications (user_id, message, type) VALUES (?, ?, "bookin\par
+\pard\plain\f1\fs14 g")');\par
+\pard\plain\f1\fs14 $note->execute([$_SESSION['user_id'], 'Booking confirmed for ' . $show['movie']]);\par
+\pard\plain\f1\fs14 $pdo->commit();\par
+\pard\plain\f1\fs14 if (!$bookingIds) \{\par
+\pard\plain\f1\fs14     flash('error', 'Selected seats were just booked. Please choose again.');\par
+\pard\plain\f1\fs14     redirect('book.php?showtime_id=' . $showtimeId);\par
+\pard\plain\f1\fs14 \}\par
+\pard\plain\f1\fs14 redirect('receipt.php?ids=' . implode(',', $bookingIds));\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14  \par
+\pard\plain\f0\fs28\b receipt.php\par
+\pard\plain\f1\fs14 <?php\par
+\pard\plain\f1\fs14 $title = 'Booking Receipt';\par
+\pard\plain\f1\fs14 require_once 'includes/header.php';\par
+\pard\plain\f1\fs14 require_user();\par
+\pard\plain\f1\fs14 $ids = array_map('intval', explode(',', $_GET['ids'] ?? '0'));\par
+\pard\plain\f1\fs14 $placeholders = implode(',', array_fill(0, count($ids), '?'));\par
+\pard\plain\f1\fs14 $stmt = $pdo->prepare("SELECT b.*, p.transaction_id, u.name user_name, m.title movie, t.name th\par
+\pard\plain\f1\fs14 eater, s.show_date, s.show_time FROM bookings b JOIN payments p ON p.booking_id=b.id JOIN users\par
+\pard\plain\f1\fs14  u ON u.id=b.user_id JOIN showtimes s ON s.id=b.showtime_id JOIN movies m ON m.id=s.movie_id JO\par
+\pard\plain\f1\fs14 IN theaters t ON t.id=s.theater_id WHERE b.id IN ($placeholders) AND b.user_id=?");\par
+\pard\plain\f1\fs14 $stmt->execute([...$ids, $_SESSION['user_id']]);\par
+\pard\plain\f1\fs14 $rows = $stmt->fetchAll();\par
+\pard\plain\f1\fs14 if (!$rows) redirect('history.php');\par
+\pard\plain\f1\fs14 $first = $rows[0];\par
+\pard\plain\f1\fs14 ?>\par
+\pard\plain\f1\fs14 <section class="receipt-wrap">\par
+\pard\plain\f1\fs14     <div class="ticket" id="ticketReceipt">\par
+\pard\plain\f1\fs14         <div><span class="eyebrow">Booking confirmed</span><h1><?= e($first['movie']) ?></h1></\par
+\pard\plain\f1\fs14 div>\par
+\pard\plain\f1\fs14         <div id="qrcode" data-ticket="Booking <?= e(implode('-', $ids)) ?> <?= e($first['transa\par
+\pard\plain\f1\fs14 ction_id']) ?>"></div>\par
+\pard\plain\f1\fs14         <dl>\par
+\pard\plain\f1\fs14             <dt>Booking ID</dt><dd>#<?= e(implode(', #', $ids)) ?></dd>\par
+\pard\plain\f1\fs14             <dt>User</dt><dd><?= e($first['user_name']) ?></dd>\par
+\pard\plain\f1\fs14             <dt>Theater</dt><dd><?= e($first['theater']) ?></dd>\par
+\pard\plain\f1\fs14             <dt>Seats</dt><dd><?= e(implode(', ', array_column($rows, 'seat_number'))) ?></dd>\par
+\pard\plain\f1\fs14             <dt>Showtime</dt><dd><?= e($first['show_date']) ?> <?= e(date('h:i A', strtotime($f\par
+\pard\plain\f1\fs14 irst['show_time']))) ?></dd>\par
+\pard\plain\f1\fs14             <dt>Transaction</dt><dd><?= e($first['transaction_id']) ?></dd>\par
+\pard\plain\f1\fs14             <dt>Total</dt><dd><?= money(array_sum(array_column($rows, 'amount'))) ?></dd>\par
+\page
+\pard\plain\f1\fs14         </dl>\par
+\pard\plain\f1\fs14     </div>\par
+\pard\plain\f1\fs14     <button class="btn btn-primary" id="downloadTicket"><i class="fa-solid fa-download"></i> Do\par
+\pard\plain\f1\fs14 wnload PDF</button>\par
+\pard\plain\f1\fs14 </section>\par
+\pard\plain\f1\fs14 <?php require_once 'includes/footer.php'; ?>\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14  \par
+\pard\plain\f0\fs28\b profile.php\par
+\pard\plain\f1\fs14 <?php\par
+\pard\plain\f1\fs14 $title = 'Profile';\par
+\pard\plain\f1\fs14 require_once 'includes/header.php';\par
+\pard\plain\f1\fs14 require_user();\par
+\pard\plain\f1\fs14 ensure_profile_photo_columns();\par
+\pard\plain\f1\fs14 $user = current_user();\par
+\pard\plain\f1\fs14 if ($_SERVER['REQUEST_METHOD'] === 'POST') \{\par
+\pard\plain\f1\fs14     $photo = upload_image('profile_photo', 'profiles') ?? ($user['profile_photo'] ?? null);\par
+\pard\plain\f1\fs14     $stmt = $pdo->prepare('UPDATE users SET name=?, phone=?, address=?, profile_photo=? WHERE i\par
+\pard\plain\f1\fs14 d=?');\par
+\pard\plain\f1\fs14     $stmt->execute([trim($_POST['name']), trim($_POST['phone']), trim($_POST['address']), $phot\par
+\pard\plain\f1\fs14 o, $_SESSION['user_id']]);\par
+\pard\plain\f1\fs14     flash('success', 'Profile updated.');\par
+\pard\plain\f1\fs14     redirect('profile.php');\par
+\pard\plain\f1\fs14 \}\par
+\pard\plain\f1\fs14 ?>\par
+\pard\plain\f1\fs14 <section class="auth-wrap"><form method="post" enctype="multipart/form-data" class="auth-card w\par
+\pard\plain\f1\fs14 ide">\par
+\pard\plain\f1\fs14     <span class="eyebrow">My account</span><h1>Edit Profile</h1>\par
+\pard\plain\f1\fs14     <div class="profile-preview">\par
+\pard\plain\f1\fs14         <img src="<?= e(media_url($user['profile_photo'] ?? 'assets/img/avatar-placeholder.svg'\par
+\pard\plain\f1\fs14 )) ?>" alt="Profile photo">\par
+\pard\plain\f1\fs14         <div><strong><?= e($user['name']) ?></strong><p class="muted">Upload a JPG, PNG, or Web\par
+\pard\plain\f1\fs14 P profile photo.</p></div>\par
+\pard\plain\f1\fs14     </div>\par
+\pard\plain\f1\fs14     <label>Name<input name="name" value="<?= e($user['name']) ?>" required></label>\par
+\pard\plain\f1\fs14     <label>Email<input value="<?= e($user['email']) ?>" disabled></label>\par
+\pard\plain\f1\fs14     <label>Phone<input name="phone" value="<?= e($user['phone']) ?>"></label>\par
+\pard\plain\f1\fs14     <label>Address<textarea name="address"><?= e($user['address']) ?></textarea></label>\par
+\pard\plain\f1\fs14     <label>Profile Photo<input type="file" name="profile_photo" accept="image/*"></label>\par
+\pard\plain\f1\fs14     <button class="btn btn-primary full">Save Changes</button>\par
+\pard\plain\f1\fs14 </form></section>\par
+\pard\plain\f1\fs14 <?php require_once 'includes/footer.php'; ?>\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14  \par
+\page
+\pard\plain\f0\fs28\b favorites.php\par
+\pard\plain\f1\fs14 <?php\par
+\pard\plain\f1\fs14 $title = 'Favorite Movies';\par
+\pard\plain\f1\fs14 require_once 'includes/header.php';\par
+\pard\plain\f1\fs14 require_user();\par
+\pard\plain\f1\fs14 $stmt = $pdo->prepare('SELECT m.* FROM favorites f JOIN movies m ON m.id=f.movie_id WHERE f.use\par
+\pard\plain\f1\fs14 r_id=?');\par
+\pard\plain\f1\fs14 $stmt->execute([$_SESSION['user_id']]);\par
+\pard\plain\f1\fs14 ?>\par
+\pard\plain\f1\fs14 <section class="section"><div class="section-head"><h1>Favorite Movies</h1></div><div class="mo\par
+\pard\plain\f1\fs14 vie-grid">\par
+\pard\plain\f1\fs14 <?php foreach ($stmt->fetchAll() as $movie): ?><article class="movie-card"><img src="<?= e(medi\par
+\pard\plain\f1\fs14 a_url($movie['poster'])) ?>"><div class="movie-card-body"><h3><?= e($movie['title']) ?></h3><p>\par
+\pard\plain\f1\fs14 <?= e($movie['genre']) ?> / <?= e($movie['language']) ?></p><a class="btn btn-primary full" hre\par
+\pard\plain\f1\fs14 f="movie.php?id=<?= (int)$movie['id'] ?>">View</a></div></article><?php endforeach; ?>\par
+\pard\plain\f1\fs14 </div></section>\par
+\pard\plain\f1\fs14 <?php require_once 'includes/footer.php'; ?>\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14  \par
+\pard\plain\f0\fs28\b history.php\par
+\pard\plain\f1\fs14 <?php\par
+\pard\plain\f1\fs14 $title = 'Booking History';\par
+\pard\plain\f1\fs14 require_once 'includes/header.php';\par
+\pard\plain\f1\fs14 require_user();\par
+\pard\plain\f1\fs14 $stmt = $pdo->prepare('SELECT b.*, m.title movie, t.name theater, s.show_date, s.show_time FROM\par
+\pard\plain\f1\fs14  bookings b JOIN showtimes s ON s.id=b.showtime_id JOIN movies m ON m.id=s.movie_id JOIN theate\par
+\pard\plain\f1\fs14 rs t ON t.id=s.theater_id WHERE b.user_id=? ORDER BY b.created_at DESC');\par
+\pard\plain\f1\fs14 $stmt->execute([$_SESSION['user_id']]);\par
+\pard\plain\f1\fs14 ?>\par
+\pard\plain\f1\fs14 <section class="section"><div class="section-head"><h1>Booking History</h1></div>\par
+\pard\plain\f1\fs14 <div class="responsive-table"><table><thead><tr><th>ID</th><th>Movie</th><th>Theater</th><th>Se\par
+\pard\plain\f1\fs14 at</th><th>Date</th><th>Status</th><th></th></tr></thead><tbody>\par
+\pard\plain\f1\fs14 <?php foreach ($stmt->fetchAll() as $b): ?>\par
+\pard\plain\f1\fs14 <tr><td>#<?= (int)$b['id'] ?></td><td><?= e($b['movie']) ?></td><td><?= e($b['theater']) ?></td\par
+\pard\plain\f1\fs14 ><td><?= e($b['seat_number']) ?></td><td><?= e($b['show_date']) ?> <?= e($b['show_time']) ?></t\par
+\pard\plain\f1\fs14 d><td><span class="pill"><?= e($b['status']) ?></span></td><td><?php if ($b['status'] !== 'Canc\par
+\pard\plain\f1\fs14 elled'): ?><a class="btn btn-danger" href="api/cancel-booking.php?id=<?= (int)$b['id'] ?>">Canc\par
+\pard\plain\f1\fs14 el</a><?php endif; ?></td></tr>\par
+\pard\plain\f1\fs14 <?php endforeach; ?>\par
+\pard\plain\f1\fs14 </tbody></table></div></section>\par
+\pard\plain\f1\fs14 <?php require_once 'includes/footer.php'; ?>\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14  \par
+\page
+\pard\plain\f0\fs28\b about.php\par
+\pard\plain\f1\fs14 <?php $title='About'; require_once 'includes/header.php'; ?>\par
+\pard\plain\f1\fs14 <section class="page-head"><span class="eyebrow">About</span><h1>Built for fast, elegant movie \par
+\pard\plain\f1\fs14 booking</h1><p>ShowPulse is a portfolio-ready full-stack PHP and MySQL booking platform with si\par
+\pard\plain\f1\fs14 mulated payments, admin analytics, favorites, reviews, notifications, and report exports.</p></\par
+\pard\plain\f1\fs14 section>\par
+\pard\plain\f1\fs14 <?php require_once 'includes/footer.php'; ?>\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14  \par
+\pard\plain\f0\fs28\b contact.php\par
+\pard\plain\f1\fs14 <?php $title='Contact'; require_once 'includes/header.php'; if($_SERVER['REQUEST_METHOD']==='PO\par
+\pard\plain\f1\fs14 ST') flash('success','Message received. Demo support will reply soon.'); ?>\par
+\pard\plain\f1\fs14 <section class="auth-wrap"><form method="post" class="auth-card wide"><span class="eyebrow">Sup\par
+\pard\plain\f1\fs14 port</span><h1>Contact Us</h1><label>Name<input name="name" required></label><label>Email<input\par
+\pard\plain\f1\fs14  type="email" name="email" required></label><label>Message<textarea name="message" required></t\par
+\pard\plain\f1\fs14 extarea></label><button class="btn btn-primary full">Send</button></form></section>\par
+\pard\plain\f1\fs14 <?php require_once 'includes/footer.php'; ?>\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14  \par
+\pard\plain\f0\fs28\b faq.php\par
+\pard\plain\f1\fs14 <?php $title='FAQ'; require_once 'includes/header.php'; ?>\par
+\pard\plain\f1\fs14 <section class="section narrow"><span class="eyebrow">FAQ</span><h1>Common Questions</h1>\par
+\pard\plain\f1\fs14 <details open><summary>Is payment real?</summary><p>No. The app simulates successful payment an\par
+\pard\plain\f1\fs14 d creates a fake transaction ID.</p></details>\par
+\pard\plain\f1\fs14 <details><summary>Can users cancel bookings?</summary><p>Yes, from booking history until admin \par
+\pard\plain\f1\fs14 policy is extended.</p></details>\par
+\pard\plain\f1\fs14 <details><summary>Does it support dark and light mode?</summary><p>Yes. Use the theme toggle in\par
+\pard\plain\f1\fs14  the navbar or admin topbar.</p></details>\par
+\pard\plain\f1\fs14 </section>\par
+\pard\plain\f1\fs14 <?php require_once 'includes/footer.php'; ?>\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14  \par
+\pard\plain\f0\fs28\b config/database.php\par
+\pard\plain\f1\fs14 <?php\par
+\pard\plain\f1\fs14 declare(strict_types=1);\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14 if (session_status() === PHP_SESSION_NONE) \{\par
+\pard\plain\f1\fs14     if (ob_get_level() === 0) \{\par
+\pard\plain\f1\fs14         ob_start();\par
+\page
+\pard\plain\f1\fs14     \}\par
+\pard\plain\f1\fs14     session_start();\par
+\pard\plain\f1\fs14 \}\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14 define('APP_NAME', 'ShowPulse');\par
+\pard\plain\f1\fs14 define('BASE_URL', 'http://localhost/movie-ticket-booking');\par
+\pard\plain\f1\fs14 define('DB_HOST', 'localhost');\par
+\pard\plain\f1\fs14 define('DB_NAME', 'movie_ticket_booking');\par
+\pard\plain\f1\fs14 define('DB_USER', 'root');\par
+\pard\plain\f1\fs14 define('DB_PASS', '');\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14 try \{\par
+\pard\plain\f1\fs14     $pdo = new PDO(\par
+\pard\plain\f1\fs14         'mysql:host=' . DB_HOST . ';dbname=' . DB_NAME . ';charset=utf8mb4',\par
+\pard\plain\f1\fs14         DB_USER,\par
+\pard\plain\f1\fs14         DB_PASS,\par
+\pard\plain\f1\fs14         [\par
+\pard\plain\f1\fs14             PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,\par
+\pard\plain\f1\fs14             PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,\par
+\pard\plain\f1\fs14             PDO::ATTR_EMULATE_PREPARES => false,\par
+\pard\plain\f1\fs14         ]\par
+\pard\plain\f1\fs14     );\par
+\pard\plain\f1\fs14 \} catch (PDOException $e) \{\par
+\pard\plain\f1\fs14     http_response_code(500);\par
+\pard\plain\f1\fs14     die('Database connection failed. Import database/movie_ticket_booking.sql and check config/\par
+\pard\plain\f1\fs14 database.php.');\par
+\pard\plain\f1\fs14 \}\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14  \par
+\pard\plain\f0\fs28\b includes/admin_footer.php\par
+\pard\plain\f1\fs14 </section>\par
+\pard\plain\f1\fs14 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>\par
+\pard\plain\f1\fs14 <script src="../assets/js/app.js"></script>\par
+\pard\plain\f1\fs14 </body>\par
+\pard\plain\f1\fs14 </html>\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14  \par
+\pard\plain\f0\fs28\b includes/admin_header.php\par
+\pard\plain\f1\fs14 <?php\par
+\pard\plain\f1\fs14 require_once __DIR__ . '/functions.php';\par
+\pard\plain\f1\fs14 require_admin();\par
+\pard\plain\f1\fs14 $admin = current_admin();\par
+\pard\plain\f1\fs14 $toast = flash();\par
+\page
+\pard\plain\f1\fs14 ?>\par
+\pard\plain\f1\fs14 <!doctype html>\par
+\pard\plain\f1\fs14 <html lang="en" data-theme="dark">\par
+\pard\plain\f1\fs14 <head>\par
+\pard\plain\f1\fs14     <meta charset="utf-8">\par
+\pard\plain\f1\fs14     <meta name="viewport" content="width=device-width, initial-scale=1">\par
+\pard\plain\f1\fs14     <title><?= e($title ?? 'Admin') ?> - ShowPulse</title>\par
+\pard\plain\f1\fs14     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display\par
+\pard\plain\f1\fs14 =swap" rel="stylesheet">\par
+\pard\plain\f1\fs14     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/\par
+\pard\plain\f1\fs14 all.min.css">\par
+\pard\plain\f1\fs14     <link rel="stylesheet" href="../assets/css/style.css">\par
+\pard\plain\f1\fs14 </head>\par
+\pard\plain\f1\fs14 <body class="admin-body">\par
+\pard\plain\f1\fs14 <?php if ($toast): ?><div class="toast <?= e($toast['type']) ?>" data-toast><?= e($toast['messa\par
+\pard\plain\f1\fs14 ge']) ?></div><?php endif; ?>\par
+\pard\plain\f1\fs14 <aside class="sidebar">\par
+\pard\plain\f1\fs14     <a class="brand" href="dashboard.php"><i class="fa-solid fa-bolt"></i><span>ShowPulse</span\par
+\pard\plain\f1\fs14 ></a>\par
+\pard\plain\f1\fs14     <a href="dashboard.php"><i class="fa-solid fa-chart-line"></i> Dashboard</a>\par
+\pard\plain\f1\fs14     <a href="users.php"><i class="fa-solid fa-users"></i> Users</a>\par
+\pard\plain\f1\fs14     <a href="movies.php"><i class="fa-solid fa-film"></i> Movies</a>\par
+\pard\plain\f1\fs14     <a href="theaters.php"><i class="fa-solid fa-building"></i> Theaters</a>\par
+\pard\plain\f1\fs14     <a href="showtimes.php"><i class="fa-solid fa-clock"></i> Showtimes</a>\par
+\pard\plain\f1\fs14     <a href="bookings.php"><i class="fa-solid fa-receipt"></i> Bookings</a>\par
+\pard\plain\f1\fs14     <a href="reports.php"><i class="fa-solid fa-file-export"></i> Reports</a>\par
+\pard\plain\f1\fs14     <a href="profile.php"><i class="fa-solid fa-user-gear"></i> Profile</a>\par
+\pard\plain\f1\fs14     <a href="logout.php"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>\par
+\pard\plain\f1\fs14 </aside>\par
+\pard\plain\f1\fs14 <section class="admin-main">\par
+\pard\plain\f1\fs14     <header class="admin-topbar">\par
+\pard\plain\f1\fs14         <button class="icon-btn mobile-sidebar" data-sidebar-toggle><i class="fa-solid fa-bars"\par
+\pard\plain\f1\fs14 ></i></button>\par
+\pard\plain\f1\fs14         <h1><?= e($title ?? 'Dashboard') ?></h1>\par
+\pard\plain\f1\fs14         <div class="admin-actions">\par
+\pard\plain\f1\fs14             <a class="profile-chip" href="profile.php" title="<?= e($admin['name'] ?? 'Admin') \par
+\pard\plain\f1\fs14 ?>">\par
+\pard\plain\f1\fs14                 <img src="<?= e(media_url($admin['profile_photo'] ?? 'assets/img/avatar-placeho\par
+\pard\plain\f1\fs14 lder.svg')) ?>" alt="<?= e($admin['name'] ?? 'Admin') ?>">\par
+\pard\plain\f1\fs14             </a>\par
+\pard\plain\f1\fs14             <button class="icon-btn" id="themeToggle"><i class="fa-solid fa-moon"></i></button>\par
+\pard\plain\f1\fs14         </div>\par
+\pard\plain\f1\fs14     </header>\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14  \par
+\page
+\pard\plain\f0\fs28\b includes/email-template.html\par
+\pard\plain\f1\fs14 <!doctype html><html><body style="font-family:Arial;background:#f6f7fb;padding:24px"><table sty\par
+\pard\plain\f1\fs14 le="max-width:560px;margin:auto;background:white;border-radius:16px;padding:24px"><tr><td><h2 s\par
+\pard\plain\f1\fs14 tyle="color:#111827">CineReserve Notification</h2><p>Hello \{\{name\}\},</p><p>Your booking/update \par
+\pard\plain\f1\fs14 is ready. Use the secure link below to continue.</p><a style="background:#7c3aed;color:white;pa\par
+\pard\plain\f1\fs14 dding:12px 18px;border-radius:10px;text-decoration:none" href="\{\{link\}\}">Open CineReserve</a></\par
+\pard\plain\f1\fs14 td></tr></table></body></html>\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14  \par
+\pard\plain\f0\fs28\b includes/footer.php\par
+\pard\plain\f1\fs14 </main>\par
+\pard\plain\f1\fs14 <footer class="footer">\par
+\pard\plain\f1\fs14     <div>\par
+\pard\plain\f1\fs14         <a href="index.php" class="brand"><i class="fa-solid fa-bolt"></i><span>ShowPulse</span\par
+\pard\plain\f1\fs14 ></a>\par
+\pard\plain\f1\fs14         <p>Premium movie booking demo with simulated payments, admin analytics, and responsive \par
+\pard\plain\f1\fs14 UI.</p>\par
+\pard\plain\f1\fs14     </div>\par
+\pard\plain\f1\fs14     <div class="footer-grid">\par
+\pard\plain\f1\fs14         <a href="movies.php">Browse Movies</a>\par
+\pard\plain\f1\fs14         <a href="about.php">About</a>\par
+\pard\plain\f1\fs14         <a href="contact.php">Contact</a>\par
+\pard\plain\f1\fs14         <a href="admin/login.php">Admin</a>\par
+\pard\plain\f1\fs14     </div>\par
+\pard\plain\f1\fs14 </footer>\par
+\pard\plain\f1\fs14 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>\par
+\pard\plain\f1\fs14 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>\par
+\pard\plain\f1\fs14 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>\par
+\pard\plain\f1\fs14 <script src="assets/js/app.js"></script>\par
+\pard\plain\f1\fs14 </body>\par
+\pard\plain\f1\fs14 </html>\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14  \par
+\pard\plain\f0\fs28\b includes/functions.php\par
+\pard\plain\f1\fs14 <?php\par
+\pard\plain\f1\fs14 require_once __DIR__ . '/../config/database.php';\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14 function e(?string $value): string\par
+\pard\plain\f1\fs14 \{\par
+\pard\plain\f1\fs14     return htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');\par
+\pard\plain\f1\fs14 \}\par
+\pard\plain\f1\fs14  \par
+\page
+\pard\plain\f1\fs14 function redirect(string $path): never\par
+\pard\plain\f1\fs14 \{\par
+\pard\plain\f1\fs14     header('Location: ' . $path);\par
+\pard\plain\f1\fs14     exit;\par
+\pard\plain\f1\fs14 \}\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14 function is_logged_in(): bool\par
+\pard\plain\f1\fs14 \{\par
+\pard\plain\f1\fs14     return isset($_SESSION['user_id']);\par
+\pard\plain\f1\fs14 \}\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14 function is_admin_logged_in(): bool\par
+\pard\plain\f1\fs14 \{\par
+\pard\plain\f1\fs14     return isset($_SESSION['admin_id']);\par
+\pard\plain\f1\fs14 \}\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14 function require_user(): void\par
+\pard\plain\f1\fs14 \{\par
+\pard\plain\f1\fs14     if (!is_logged_in()) \{\par
+\pard\plain\f1\fs14         $_SESSION['toast'] = ['type' => 'error', 'message' => 'Please login to continue.'];\par
+\pard\plain\f1\fs14         redirect('login.php');\par
+\pard\plain\f1\fs14     \}\par
+\pard\plain\f1\fs14 \}\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14 function require_admin(): void\par
+\pard\plain\f1\fs14 \{\par
+\pard\plain\f1\fs14     if (!is_admin_logged_in()) \{\par
+\pard\plain\f1\fs14         redirect('login.php');\par
+\pard\plain\f1\fs14     \}\par
+\pard\plain\f1\fs14 \}\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14 function current_user(): ?array\par
+\pard\plain\f1\fs14 \{\par
+\pard\plain\f1\fs14     global $pdo;\par
+\pard\plain\f1\fs14     if (!is_logged_in()) \{\par
+\pard\plain\f1\fs14         return null;\par
+\pard\plain\f1\fs14     \}\par
+\pard\plain\f1\fs14     $stmt = $pdo->prepare('SELECT * FROM users WHERE id = ?');\par
+\pard\plain\f1\fs14     $stmt->execute([$_SESSION['user_id']]);\par
+\pard\plain\f1\fs14     return $stmt->fetch() ?: null;\par
+\pard\plain\f1\fs14 \}\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14 function current_admin(): ?array\par
+\pard\plain\f1\fs14 \{\par
+\pard\plain\f1\fs14     global $pdo;\par
+\page
+\pard\plain\f1\fs14     if (!is_admin_logged_in()) \{\par
+\pard\plain\f1\fs14         return null;\par
+\pard\plain\f1\fs14     \}\par
+\pard\plain\f1\fs14     $stmt = $pdo->prepare('SELECT * FROM admins WHERE id = ?');\par
+\pard\plain\f1\fs14     $stmt->execute([$_SESSION['admin_id']]);\par
+\pard\plain\f1\fs14     return $stmt->fetch() ?: null;\par
+\pard\plain\f1\fs14 \}\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14 function media_url(?string $path): string\par
+\pard\plain\f1\fs14 \{\par
+\pard\plain\f1\fs14     $path = trim((string)$path);\par
+\pard\plain\f1\fs14     if ($path === '') \{\par
+\pard\plain\f1\fs14         $path = 'assets/img/poster-placeholder.svg';\par
+\pard\plain\f1\fs14     \}\par
+\pard\plain\f1\fs14     if (preg_match('#^https?://#', $path)) \{\par
+\pard\plain\f1\fs14         return $path;\par
+\pard\plain\f1\fs14     \}\par
+\pard\plain\f1\fs14     $script = str_replace('\\\\', '/', $_SERVER['SCRIPT_NAME'] ?? '');\par
+\pard\plain\f1\fs14     $prefix = str_contains($script, '/admin/') ? '../' : '';\par
+\pard\plain\f1\fs14     return $prefix . ltrim($path, '/');\par
+\pard\plain\f1\fs14 \}\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14 function ensure_profile_photo_columns(): void\par
+\pard\plain\f1\fs14 \{\par
+\pard\plain\f1\fs14     global $pdo;\par
+\pard\plain\f1\fs14     foreach (['users', 'admins'] as $table) \{\par
+\pard\plain\f1\fs14         $stmt = $pdo->prepare("SHOW COLUMNS FROM `$table` LIKE 'profile_photo'");\par
+\pard\plain\f1\fs14         $stmt->execute();\par
+\pard\plain\f1\fs14         if (!$stmt->fetch()) \{\par
+\pard\plain\f1\fs14             $pdo->exec("ALTER TABLE `$table` ADD profile_photo VARCHAR(255) NULL AFTER password\par
+\pard\plain\f1\fs14 ");\par
+\pard\plain\f1\fs14         \}\par
+\pard\plain\f1\fs14     \}\par
+\pard\plain\f1\fs14 \}\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14 function flash(?string $type = null, ?string $message = null): ?array\par
+\pard\plain\f1\fs14 \{\par
+\pard\plain\f1\fs14     if ($type && $message) \{\par
+\pard\plain\f1\fs14         $_SESSION['toast'] = ['type' => $type, 'message' => $message];\par
+\pard\plain\f1\fs14         return null;\par
+\pard\plain\f1\fs14     \}\par
+\pard\plain\f1\fs14     $toast = $_SESSION['toast'] ?? null;\par
+\pard\plain\f1\fs14     unset($_SESSION['toast']);\par
+\pard\plain\f1\fs14     return $toast;\par
+\pard\plain\f1\fs14 \}\par
+\page
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14 function upload_image(string $field, string $folder): ?string\par
+\pard\plain\f1\fs14 \{\par
+\pard\plain\f1\fs14     if (empty($_FILES[$field]['name']) || $_FILES[$field]['error'] !== UPLOAD_ERR_OK) \{\par
+\pard\plain\f1\fs14         return null;\par
+\pard\plain\f1\fs14     \}\par
+\pard\plain\f1\fs14     $ext = strtolower(pathinfo($_FILES[$field]['name'], PATHINFO_EXTENSION));\par
+\pard\plain\f1\fs14     if (!in_array($ext, ['jpg', 'jpeg', 'png', 'webp'], true)) \{\par
+\pard\plain\f1\fs14         return null;\par
+\pard\plain\f1\fs14     \}\par
+\pard\plain\f1\fs14     $name = uniqid($field . '_', true) . '.' . $ext;\par
+\pard\plain\f1\fs14     $target = __DIR__ . '/../uploads/' . $folder . '/' . $name;\par
+\pard\plain\f1\fs14     move_uploaded_file($_FILES[$field]['tmp_name'], $target);\par
+\pard\plain\f1\fs14     return 'uploads/' . $folder . '/' . $name;\par
+\pard\plain\f1\fs14 \}\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14 function money(float $amount): string\par
+\pard\plain\f1\fs14 \{\par
+\pard\plain\f1\fs14     return '$' . number_format($amount, 2);\par
+\pard\plain\f1\fs14 \}\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14 function log_activity(string $action, ?int $adminId = null, ?int $userId = null): void\par
+\pard\plain\f1\fs14 \{\par
+\pard\plain\f1\fs14     global $pdo;\par
+\pard\plain\f1\fs14     $stmt = $pdo->prepare('INSERT INTO activity_logs (admin_id, user_id, action, ip_address) VA\par
+\pard\plain\f1\fs14 LUES (?, ?, ?, ?)');\par
+\pard\plain\f1\fs14     $stmt->execute([$adminId, $userId, $action, $_SERVER['REMOTE_ADDR'] ?? 'local']);\par
+\pard\plain\f1\fs14 \}\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14  \par
+\pard\plain\f0\fs28\b includes/header.php\par
+\pard\plain\f1\fs14 <?php\par
+\pard\plain\f1\fs14 require_once __DIR__ . '/functions.php';\par
+\pard\plain\f1\fs14 $user = current_user();\par
+\pard\plain\f1\fs14 $toast = flash();\par
+\pard\plain\f1\fs14 ?>\par
+\pard\plain\f1\fs14 <!doctype html>\par
+\pard\plain\f1\fs14 <html lang="en" data-theme="dark">\par
+\pard\plain\f1\fs14 <head>\par
+\pard\plain\f1\fs14     <meta charset="utf-8">\par
+\pard\plain\f1\fs14     <meta name="viewport" content="width=device-width, initial-scale=1">\par
+\pard\plain\f1\fs14     <title><?= e($title ?? APP_NAME) ?></title>\par
+\pard\plain\f1\fs14     <link rel="preconnect" href="https://fonts.googleapis.com">\par
+\pard\plain\f1\fs14     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\par
+\page
+\pard\plain\f1\fs14     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display\par
+\pard\plain\f1\fs14 =swap" rel="stylesheet">\par
+\pard\plain\f1\fs14     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/\par
+\pard\plain\f1\fs14 all.min.css">\par
+\pard\plain\f1\fs14     <link rel="stylesheet" href="assets/css/style.css">\par
+\pard\plain\f1\fs14 </head>\par
+\pard\plain\f1\fs14 <body>\par
+\pard\plain\f1\fs14 <div class="loader" id="loader"></div>\par
+\pard\plain\f1\fs14 <nav class="navbar">\par
+\pard\plain\f1\fs14     <a href="index.php" class="brand"><i class="fa-solid fa-bolt"></i><span>ShowPulse</span></a\par
+\pard\plain\f1\fs14 >\par
+\pard\plain\f1\fs14     <button class="nav-toggle" data-nav-toggle><i class="fa-solid fa-bars"></i></button>\par
+\pard\plain\f1\fs14     <div class="nav-links" data-nav-links>\par
+\pard\plain\f1\fs14         <a href="movies.php">Movies</a>\par
+\pard\plain\f1\fs14         <a href="about.php">About</a>\par
+\pard\plain\f1\fs14         <a href="faq.php">FAQ</a>\par
+\pard\plain\f1\fs14         <a href="contact.php">Contact</a>\par
+\pard\plain\f1\fs14         <a class="btn btn-soft" href="admin/login.php"><i class="fa-solid fa-user-shield"></i> \par
+\pard\plain\f1\fs14 Admin</a>\par
+\pard\plain\f1\fs14         <button class="icon-btn" id="themeToggle" title="Toggle theme"><i class="fa-solid fa-mo\par
+\pard\plain\f1\fs14 on"></i></button>\par
+\pard\plain\f1\fs14         <?php if ($user): ?>\par
+\pard\plain\f1\fs14             <a href="favorites.php"><i class="fa-solid fa-heart"></i></a>\par
+\pard\plain\f1\fs14             <a href="history.php">History</a>\par
+\pard\plain\f1\fs14             <a class="profile-link" href="profile.php" title="<?= e($user['name']) ?>">\par
+\pard\plain\f1\fs14                 <img src="<?= e(media_url($user['profile_photo'] ?? 'assets/img/avatar-placehol\par
+\pard\plain\f1\fs14 der.svg')) ?>" alt="<?= e($user['name']) ?>">\par
+\pard\plain\f1\fs14             </a>\par
+\pard\plain\f1\fs14             <a class="btn btn-primary" href="logout.php">Logout</a>\par
+\pard\plain\f1\fs14         <?php else: ?>\par
+\pard\plain\f1\fs14             <a href="login.php">Login</a>\par
+\pard\plain\f1\fs14             <a class="btn btn-primary" href="register.php">Join Now</a>\par
+\pard\plain\f1\fs14         <?php endif; ?>\par
+\pard\plain\f1\fs14     </div>\par
+\pard\plain\f1\fs14 </nav>\par
+\pard\plain\f1\fs14 <?php if ($toast): ?>\par
+\pard\plain\f1\fs14     <div class="toast <?= e($toast['type']) ?>" data-toast><?= e($toast['message']) ?></div>\par
+\pard\plain\f1\fs14 <?php endif; ?>\par
+\pard\plain\f1\fs14 <main>\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14  \par
+\page
+\pard\plain\f0\fs28\b admin/bookings.php\par
+\pard\plain\f1\fs14 <?php\par
+\pard\plain\f1\fs14 $title = 'Manage Bookings';\par
+\pard\plain\f1\fs14 require_once __DIR__ . '/../includes/admin_header.php';\par
+\pard\plain\f1\fs14 $bookings=$pdo->query('SELECT b.*,u.name user,m.title movie,t.name theater,p.transaction_id FRO\par
+\pard\plain\f1\fs14 M bookings b JOIN users u ON u.id=b.user_id JOIN showtimes s ON s.id=b.showtime_id JOIN movies \par
+\pard\plain\f1\fs14 m ON m.id=s.movie_id JOIN theaters t ON t.id=s.theater_id LEFT JOIN payments p ON p.booking_id=\par
+\pard\plain\f1\fs14 b.id ORDER BY b.created_at DESC')->fetchAll();\par
+\pard\plain\f1\fs14 ?>\par
+\pard\plain\f1\fs14 <div class="glass-panel"><div class="section-head"><h2>Bookings & Payment Receipts</h2><input c\par
+\pard\plain\f1\fs14 lass="table-search" placeholder="Search bookings"></div><div class="responsive-table"><table><t\par
+\pard\plain\f1\fs14 head><tr><th>ID</th><th>User</th><th>Movie</th><th>Theater</th><th>Seat</th><th>Txn</th><th>Amo\par
+\pard\plain\f1\fs14 unt</th><th>Status</th></tr></thead><tbody><?php foreach($bookings as $b): ?><tr><td>#<?= (int)\par
+\pard\plain\f1\fs14 $b['id'] ?></td><td><?= e($b['user']) ?></td><td><?= e($b['movie']) ?></td><td><?= e($b['theate\par
+\pard\plain\f1\fs14 r']) ?></td><td><?= e($b['seat_number']) ?></td><td><?= e($b['transaction_id']) ?></td><td><?= \par
+\pard\plain\f1\fs14 money((float)$b['amount']) ?></td><td><span class="pill"><?= e($b['status']) ?></span></td></tr\par
+\pard\plain\f1\fs14 ><?php endforeach; ?></tbody></table></div></div>\par
+\pard\plain\f1\fs14 <?php require_once __DIR__ . '/../includes/admin_footer.php'; ?>\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14  \par
+\pard\plain\f0\fs28\b admin/dashboard.php\par
+\pard\plain\f1\fs14 <?php\par
+\pard\plain\f1\fs14 $title = 'Dashboard';\par
+\pard\plain\f1\fs14 require_once __DIR__ . '/../includes/admin_header.php';\par
+\pard\plain\f1\fs14 $totals = [\par
+\pard\plain\f1\fs14     'users' => $pdo->query('SELECT COUNT(*) c FROM users')->fetch()['c'],\par
+\pard\plain\f1\fs14     'movies' => $pdo->query('SELECT COUNT(*) c FROM movies')->fetch()['c'],\par
+\pard\plain\f1\fs14     'bookings' => $pdo->query('SELECT COUNT(*) c FROM bookings')->fetch()['c'],\par
+\pard\plain\f1\fs14     'revenue' => $pdo->query("SELECT COALESCE(SUM(amount),0) c FROM bookings WHERE status='Paid\par
+\pard\plain\f1\fs14 '")->fetch()['c'],\par
+\pard\plain\f1\fs14 ];\par
+\pard\plain\f1\fs14 $popular = $pdo->query("SELECT m.title, COUNT(b.id) total FROM bookings b JOIN showtimes s ON s\par
+\pard\plain\f1\fs14 .id=b.showtime_id JOIN movies m ON m.id=s.movie_id GROUP BY m.id ORDER BY total DESC LIMIT 5")-\par
+\pard\plain\f1\fs14 >fetchAll();\par
+\pard\plain\f1\fs14 $weekly = $pdo->query("SELECT DATE(created_at) day, SUM(amount) total FROM bookings WHERE creat\par
+\pard\plain\f1\fs14 ed_at >= DATE_SUB(CURDATE(), INTERVAL 7 DAY) GROUP BY DATE(created_at)")->fetchAll();\par
+\pard\plain\f1\fs14 $occupancy = $pdo->query("SELECT t.name, ROUND(COUNT(b.id)/(SUM(sc.seat_capacity)+1)*100,1) rat\par
+\pard\plain\f1\fs14 e FROM theaters t JOIN screens sc ON sc.theater_id=t.id LEFT JOIN showtimes s ON s.screen_id=sc\par
+\pard\plain\f1\fs14 .id LEFT JOIN bookings b ON b.showtime_id=s.id GROUP BY t.id")->fetchAll();\par
+\pard\plain\f1\fs14 ?>\par
+\pard\plain\f1\fs14 <div class="stats-grid">\par
+\pard\plain\f1\fs14     <div class="stat-card"><i class="fa-solid fa-users"></i><span>Total Users</span><strong><?=\par
+\page
+\pard\plain\f1\fs14  (int)$totals['users'] ?></strong></div>\par
+\pard\plain\f1\fs14     <div class="stat-card"><i class="fa-solid fa-film"></i><span>Total Movies</span><strong><?=\par
+\pard\plain\f1\fs14  (int)$totals['movies'] ?></strong></div>\par
+\pard\plain\f1\fs14     <div class="stat-card"><i class="fa-solid fa-ticket"></i><span>Total Bookings</span><strong\par
+\pard\plain\f1\fs14 ><?= (int)$totals['bookings'] ?></strong></div>\par
+\pard\plain\f1\fs14     <div class="stat-card"><i class="fa-solid fa-dollar-sign"></i><span>Revenue</span><strong><\par
+\pard\plain\f1\fs14 ?= money((float)$totals['revenue']) ?></strong></div>\par
+\pard\plain\f1\fs14 </div>\par
+\pard\plain\f1\fs14 <div class="chart-grid">\par
+\pard\plain\f1\fs14     <div class="glass-panel"><h2>Revenue Statistics</h2><canvas data-chart="line" data-labels='\par
+\pard\plain\f1\fs14 <?= json_encode(array_column($weekly, 'day')) ?>' data-values='<?= json_encode(array_column($we\par
+\pard\plain\f1\fs14 ekly, 'total')) ?>'></canvas></div>\par
+\pard\plain\f1\fs14     <div class="glass-panel"><h2>Most Booked Movies</h2><canvas data-chart="bar" data-labels='<\par
+\pard\plain\f1\fs14 ?= json_encode(array_column($popular, 'title')) ?>' data-values='<?= json_encode(array_column($\par
+\pard\plain\f1\fs14 popular, 'total')) ?>'></canvas></div>\par
+\pard\plain\f1\fs14     <div class="glass-panel"><h2>Theater Occupancy</h2><canvas data-chart="pie" data-labels='<?\par
+\pard\plain\f1\fs14 = json_encode(array_column($occupancy, 'name')) ?>' data-values='<?= json_encode(array_column($\par
+\pard\plain\f1\fs14 occupancy, 'rate')) ?>'></canvas></div>\par
+\pard\plain\f1\fs14     <div class="glass-panel"><h2>Peak Booking Times</h2><canvas data-chart="bar" data-labels='[\par
+\pard\plain\f1\fs14 "Morning","Afternoon","Evening","Night"]' data-values='[12,32,54,28]'></canvas></div>\par
+\pard\plain\f1\fs14 </div>\par
+\pard\plain\f1\fs14 <?php require_once __DIR__ . '/../includes/admin_footer.php'; ?>\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14  \par
+\pard\plain\f0\fs28\b admin/login.php\par
+\pard\plain\f1\fs14 <?php\par
+\pard\plain\f1\fs14 require_once __DIR__ . '/../includes/functions.php';\par
+\pard\plain\f1\fs14 if ($_SERVER['REQUEST_METHOD'] === 'POST') \{\par
+\pard\plain\f1\fs14     $stmt = $pdo->prepare('SELECT * FROM admins WHERE email=?');\par
+\pard\plain\f1\fs14     $stmt->execute([trim($_POST['email'] ?? '')]);\par
+\pard\plain\f1\fs14     $admin = $stmt->fetch();\par
+\pard\plain\f1\fs14     if ($admin && password_verify($_POST['password'] ?? '', $admin['password'])) \{\par
+\pard\plain\f1\fs14         $_SESSION['admin_id'] = (int)$admin['id'];\par
+\pard\plain\f1\fs14         log_activity('Admin login', (int)$admin['id']);\par
+\pard\plain\f1\fs14         redirect('dashboard.php');\par
+\pard\plain\f1\fs14     \}\par
+\pard\plain\f1\fs14     flash('error', 'Invalid admin credentials.');\par
+\pard\plain\f1\fs14 \}\par
+\pard\plain\f1\fs14 $toast = flash();\par
+\pard\plain\f1\fs14 ?>\par
+\pard\plain\f1\fs14 <!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewpo\par
+\pard\plain\f1\fs14 rt" content="width=device-width,initial-scale=1"><title>ShowPulse Admin Login</title><link rel=\par
+\pard\plain\f1\fs14 "stylesheet" href="../assets/css/style.css"><link rel="stylesheet" href="https://cdnjs.cloudfla\par
+\page
+\pard\plain\f1\fs14 re.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"></head><body>\par
+\pard\plain\f1\fs14 <?php if ($toast): ?><div class="toast <?= e($toast['type']) ?>"><?= e($toast['message']) ?></d\par
+\pard\plain\f1\fs14 iv><?php endif; ?>\par
+\pard\plain\f1\fs14 <section class="auth-wrap"><form method="post" class="auth-card"><span class="eyebrow">Admin</s\par
+\pard\plain\f1\fs14 pan><h1>Secure Dashboard</h1><label>Email<input type="email" name="email" value="admin@showpuls\par
+\pard\plain\f1\fs14 e.test" required></label><label>Password<input type="password" name="password" value="password"\par
+\pard\plain\f1\fs14  required></label><button class="btn btn-primary full">Login</button><p><a href="register.php">\par
+\pard\plain\f1\fs14 Register new admin</a> \u8226? <a href="../index.php">Back to site</a></p></form></section>\par
+\pard\plain\f1\fs14 <script src="../assets/js/app.js"></script></body></html>\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14  \par
+\pard\plain\f0\fs28\b admin/logout.php\par
+\pard\plain\f1\fs14 <?php\par
+\pard\plain\f1\fs14 require_once __DIR__ . '/../includes/functions.php';\par
+\pard\plain\f1\fs14 unset($_SESSION['admin_id']);\par
+\pard\plain\f1\fs14 redirect('login.php');\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14  \par
+\pard\plain\f0\fs28\b admin/movies.php\par
+\pard\plain\f1\fs14 <?php\par
+\pard\plain\f1\fs14 $title = 'Manage Movies';\par
+\pard\plain\f1\fs14 require_once __DIR__ . '/../includes/admin_header.php';\par
+\pard\plain\f1\fs14 $edit = null;\par
+\pard\plain\f1\fs14 if (isset($_GET['delete'])) \{\par
+\pard\plain\f1\fs14     $pdo->prepare('DELETE FROM movies WHERE id=?')->execute([(int)$_GET['delete']]);\par
+\pard\plain\f1\fs14     flash('success', 'Movie deleted.');\par
+\pard\plain\f1\fs14     redirect('movies.php');\par
+\pard\plain\f1\fs14 \}\par
+\pard\plain\f1\fs14 if (isset($_GET['edit'])) \{\par
+\pard\plain\f1\fs14     $stmt = $pdo->prepare('SELECT * FROM movies WHERE id=?');\par
+\pard\plain\f1\fs14     $stmt->execute([(int)$_GET['edit']]);\par
+\pard\plain\f1\fs14     $edit = $stmt->fetch();\par
+\pard\plain\f1\fs14 \}\par
+\pard\plain\f1\fs14 if ($_SERVER['REQUEST_METHOD'] === 'POST') \{\par
+\pard\plain\f1\fs14     $poster = upload_image('poster', 'posters') ?? ($_POST['old_poster'] ?? 'assets/img/poster-\par
+\pard\plain\f1\fs14 placeholder.svg');\par
+\pard\plain\f1\fs14     $banner = upload_image('banner', 'banners') ?? ($_POST['old_banner'] ?? 'assets/img/banner-\par
+\pard\plain\f1\fs14 placeholder.svg');\par
+\pard\plain\f1\fs14     $data = [$_POST['title'], $_POST['description'], $_POST['cast'], (int)$_POST['duration'], (\par
+\pard\plain\f1\fs14 float)$_POST['rating'], $_POST['genre'], $_POST['language'], $_POST['release_date'], $_POST['tr\par
+\pard\plain\f1\fs14 ailer_url'], $_POST['status'], $poster, $banner];\par
+\pard\plain\f1\fs14     if (!empty($_POST['id'])) \{\par
+\page
+\pard\plain\f1\fs14         $stmt = $pdo->prepare('UPDATE movies SET title=?, description=?, cast=?, duration=?, ra\par
+\pard\plain\f1\fs14 ting=?, genre=?, language=?, release_date=?, trailer_url=?, status=?, poster=?, banner=? WHERE \par
+\pard\plain\f1\fs14 id=?');\par
+\pard\plain\f1\fs14         $stmt->execute([...$data, (int)$_POST['id']]);\par
+\pard\plain\f1\fs14     \} else \{\par
+\pard\plain\f1\fs14         $stmt = $pdo->prepare('INSERT INTO movies (title, description, cast, duration, rating, \par
+\pard\plain\f1\fs14 genre, language, release_date, trailer_url, status, poster, banner) VALUES (?,?,?,?,?,?,?,?,?,?\par
+\pard\plain\f1\fs14 ,?,?)');\par
+\pard\plain\f1\fs14         $stmt->execute($data);\par
+\pard\plain\f1\fs14     \}\par
+\pard\plain\f1\fs14     flash('success', 'Movie saved.');\par
+\pard\plain\f1\fs14     redirect('movies.php');\par
+\pard\plain\f1\fs14 \}\par
+\pard\plain\f1\fs14 $movies = $pdo->query('SELECT * FROM movies ORDER BY created_at DESC')->fetchAll();\par
+\pard\plain\f1\fs14 ?>\par
+\pard\plain\f1\fs14 <div class="admin-grid">\par
+\pard\plain\f1\fs14 <form method="post" enctype="multipart/form-data" class="glass-panel form-grid">\par
+\pard\plain\f1\fs14     <h2><?= $edit ? 'Edit Movie' : 'Add Movie' ?></h2><input type="hidden" name="id" value="<?=\par
+\pard\plain\f1\fs14  e($edit['id'] ?? '') ?>"><input type="hidden" name="old_poster" value="<?= e($edit['poster'] ?\par
+\pard\plain\f1\fs14 ? '') ?>"><input type="hidden" name="old_banner" value="<?= e($edit['banner'] ?? '') ?>">\par
+\pard\plain\f1\fs14     <label>Title<input name="title" value="<?= e($edit['title'] ?? '') ?>" required></label>\par
+\pard\plain\f1\fs14     <label>Genre<input name="genre" value="<?= e($edit['genre'] ?? '') ?>" required></label>\par
+\pard\plain\f1\fs14     <label>Language<input name="language" value="<?= e($edit['language'] ?? '') ?>" required></\par
+\pard\plain\f1\fs14 label>\par
+\pard\plain\f1\fs14     <label>Duration<input type="number" name="duration" value="<?= e($edit['duration'] ?? '120'\par
+\pard\plain\f1\fs14 ) ?>" required></label>\par
+\pard\plain\f1\fs14     <label>Rating<input type="number" step=".1" name="rating" value="<?= e($edit['rating'] ?? '\par
+\pard\plain\f1\fs14 8.0') ?>" required></label>\par
+\pard\plain\f1\fs14     <label>Release Date<input type="date" name="release_date" value="<?= e($edit['release_date'\par
+\pard\plain\f1\fs14 ] ?? date('Y-m-d')) ?>" required></label>\par
+\pard\plain\f1\fs14     <label>Status<select name="status"><option <?= (($edit['status'] ?? '')==='Now Showing')?'s\par
+\pard\plain\f1\fs14 elected':'' ?>>Now Showing</option><option <?= (($edit['status'] ?? '')==='Upcoming')?'selected\par
+\pard\plain\f1\fs14 ':'' ?>>Upcoming</option></select></label>\par
+\pard\plain\f1\fs14     <label>Trailer URL<input name="trailer_url" value="<?= e($edit['trailer_url'] ?? '') ?>"></\par
+\pard\plain\f1\fs14 label>\par
+\pard\plain\f1\fs14     <label>Cast<input name="cast" value="<?= e($edit['cast'] ?? '') ?>"></label>\par
+\pard\plain\f1\fs14     <label class="span-2">Description<textarea name="description" required><?= e($edit['descrip\par
+\pard\plain\f1\fs14 tion'] ?? '') ?></textarea></label>\par
+\pard\plain\f1\fs14     <label>Poster<input type="file" name="poster" accept="image/*"></label><label>Banner<input \par
+\pard\plain\f1\fs14 type="file" name="banner" accept="image/*"></label>\par
+\pard\plain\f1\fs14     <button class="btn btn-primary span-2">Save Movie</button>\par
+\pard\plain\f1\fs14 </form>\par
+\pard\plain\f1\fs14 <div class="glass-panel"><div class="section-head"><h2>Movies</h2><input class="table-search" p\par
+\pard\plain\f1\fs14 laceholder="Search"></div><div class="responsive-table"><table><thead><tr><th>Movie</th><th>Gen\par
+\pard\plain\f1\fs14 re</th><th>Status</th><th></th></tr></thead><tbody>\par
+\page
+\pard\plain\f1\fs14 <?php foreach ($movies as $m): ?><tr><td><?= e($m['title']) ?></td><td><?= e($m['genre']) ?></t\par
+\pard\plain\f1\fs14 d><td><span class="pill"><?= e($m['status']) ?></span></td><td><a class="btn btn-soft" href="?e\par
+\pard\plain\f1\fs14 dit=<?= (int)$m['id'] ?>">Edit</a> <a class="btn btn-danger" onclick="return confirm('Delete mo\par
+\pard\plain\f1\fs14 vie?')" href="?delete=<?= (int)$m['id'] ?>">Delete</a></td></tr><?php endforeach; ?>\par
+\pard\plain\f1\fs14 </tbody></table></div></div></div>\par
+\pard\plain\f1\fs14 <?php require_once __DIR__ . '/../includes/admin_footer.php'; ?>\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14  \par
+\pard\plain\f0\fs28\b admin/profile.php\par
+\pard\plain\f1\fs14 <?php\par
+\pard\plain\f1\fs14 $title = 'Admin Profile';\par
+\pard\plain\f1\fs14 require_once __DIR__ . '/../includes/admin_header.php';\par
+\pard\plain\f1\fs14 ensure_profile_photo_columns();\par
+\pard\plain\f1\fs14 $admin = current_admin();\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14 if ($_SERVER['REQUEST_METHOD'] === 'POST') \{\par
+\pard\plain\f1\fs14     $photo = upload_image('profile_photo', 'profiles') ?? ($admin['profile_photo'] ?? null);\par
+\pard\plain\f1\fs14     $password = $_POST['password'] ?? '';\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14     if ($password !== '') \{\par
+\pard\plain\f1\fs14         if (strlen($password) < 6) \{\par
+\pard\plain\f1\fs14             flash('error', 'Password must be at least 6 characters.');\par
+\pard\plain\f1\fs14             redirect('profile.php');\par
+\pard\plain\f1\fs14         \}\par
+\pard\plain\f1\fs14         $stmt = $pdo->prepare('UPDATE admins SET name=?, email=?, profile_photo=?, password=? W\par
+\pard\plain\f1\fs14 HERE id=?');\par
+\pard\plain\f1\fs14         $stmt->execute([trim($_POST['name']), trim($_POST['email']), $photo, password_hash($pas\par
+\pard\plain\f1\fs14 sword, PASSWORD_DEFAULT), $_SESSION['admin_id']]);\par
+\pard\plain\f1\fs14     \} else \{\par
+\pard\plain\f1\fs14         $stmt = $pdo->prepare('UPDATE admins SET name=?, email=?, profile_photo=? WHERE id=?');\par
+\pard\plain\f1\fs14         $stmt->execute([trim($_POST['name']), trim($_POST['email']), $photo, $_SESSION['admin_i\par
+\pard\plain\f1\fs14 d']]);\par
+\pard\plain\f1\fs14     \}\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14     log_activity('Admin profile updated', $_SESSION['admin_id']);\par
+\pard\plain\f1\fs14     flash('success', 'Admin profile updated.');\par
+\pard\plain\f1\fs14     redirect('profile.php');\par
+\pard\plain\f1\fs14 \}\par
+\pard\plain\f1\fs14 ?>\par
+\pard\plain\f1\fs14 <form method="post" enctype="multipart/form-data" class="glass-panel form-grid">\par
+\pard\plain\f1\fs14     <div class="span-2">\par
+\pard\plain\f1\fs14         <span class="eyebrow">Admin account</span>\par
+\pard\plain\f1\fs14         <h2>Edit Profile</h2>\par
+\page
+\pard\plain\f1\fs14     </div>\par
+\pard\plain\f1\fs14     <div class="profile-preview span-2">\par
+\pard\plain\f1\fs14         <img src="<?= e(media_url($admin['profile_photo'] ?? 'assets/img/avatar-placeholder.svg\par
+\pard\plain\f1\fs14 ')) ?>" alt="Admin profile photo">\par
+\pard\plain\f1\fs14         <div><strong><?= e($admin['name'] ?? 'Admin') ?></strong><p class="muted">This photo ap\par
+\pard\plain\f1\fs14 pears in the admin topbar.</p></div>\par
+\pard\plain\f1\fs14     </div>\par
+\pard\plain\f1\fs14     <label>Name<input name="name" value="<?= e($admin['name'] ?? '') ?>" required></label>\par
+\pard\plain\f1\fs14     <label>Email<input type="email" name="email" value="<?= e($admin['email'] ?? '') ?>" requir\par
+\pard\plain\f1\fs14 ed></label>\par
+\pard\plain\f1\fs14     <label>New Password<input type="password" name="password" minlength="6" placeholder="Leave \par
+\pard\plain\f1\fs14 blank to keep current password"></label>\par
+\pard\plain\f1\fs14     <label>Profile Photo<input type="file" name="profile_photo" accept="image/*"></label>\par
+\pard\plain\f1\fs14     <button class="btn btn-primary span-2">Save Admin Profile</button>\par
+\pard\plain\f1\fs14 </form>\par
+\pard\plain\f1\fs14 <?php require_once __DIR__ . '/../includes/admin_footer.php'; ?>\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14  \par
+\pard\plain\f0\fs28\b admin/register.php\par
+\pard\plain\f1\fs14 <?php\par
+\pard\plain\f1\fs14 require_once __DIR__ . '/../includes/functions.php';\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14 if ($_SERVER['REQUEST_METHOD'] === 'POST') \{\par
+\pard\plain\f1\fs14     $name = trim($_POST['name'] ?? '');\par
+\pard\plain\f1\fs14     $email = trim($_POST['email'] ?? '');\par
+\pard\plain\f1\fs14     $password = $_POST['password'] ?? '';\par
+\pard\plain\f1\fs14     $confirmPassword = $_POST['confirm_password'] ?? '';\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14     if (!$name || !filter_var($email, FILTER_VALIDATE_EMAIL)) \{\par
+\pard\plain\f1\fs14         flash('error', 'Enter a valid admin name and email.');\par
+\pard\plain\f1\fs14     \} elseif (strlen($password) < 6) \{\par
+\pard\plain\f1\fs14         flash('error', 'Password must be at least 6 characters.');\par
+\pard\plain\f1\fs14     \} elseif ($password !== $confirmPassword) \{\par
+\pard\plain\f1\fs14         flash('error', 'Passwords do not match.');\par
+\pard\plain\f1\fs14     \} else \{\par
+\pard\plain\f1\fs14         $stmt = $pdo->prepare('SELECT id FROM admins WHERE email = ?');\par
+\pard\plain\f1\fs14         $stmt->execute([$email]);\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14         if ($stmt->fetch()) \{\par
+\pard\plain\f1\fs14             flash('error', 'An admin already exists with this email.');\par
+\pard\plain\f1\fs14         \} else \{\par
+\pard\plain\f1\fs14             $stmt = $pdo->prepare('INSERT INTO admins (name, email, password, role) VALUES (?, \par
+\pard\plain\f1\fs14 ?, ?, ?)');\par
+\page
+\pard\plain\f1\fs14             $stmt->execute([$name, $email, password_hash($password, PASSWORD_DEFAULT), 'Admin']\par
+\pard\plain\f1\fs14 );\par
+\pard\plain\f1\fs14             $_SESSION['admin_id'] = (int)$pdo->lastInsertId();\par
+\pard\plain\f1\fs14             log_activity('New admin registration', $_SESSION['admin_id']);\par
+\pard\plain\f1\fs14             flash('success', 'Admin account created successfully.');\par
+\pard\plain\f1\fs14             redirect('dashboard.php');\par
+\pard\plain\f1\fs14         \}\par
+\pard\plain\f1\fs14     \}\par
+\pard\plain\f1\fs14 \}\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14 $toast = flash();\par
+\pard\plain\f1\fs14 ?>\par
+\pard\plain\f1\fs14 <!doctype html>\par
+\pard\plain\f1\fs14 <html lang="en" data-theme="dark">\par
+\pard\plain\f1\fs14 <head>\par
+\pard\plain\f1\fs14     <meta charset="utf-8">\par
+\pard\plain\f1\fs14     <meta name="viewport" content="width=device-width,initial-scale=1">\par
+\pard\plain\f1\fs14     <title>Register Admin</title>\par
+\pard\plain\f1\fs14     <link rel="stylesheet" href="../assets/css/style.css">\par
+\pard\plain\f1\fs14     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/\par
+\pard\plain\f1\fs14 all.min.css">\par
+\pard\plain\f1\fs14 </head>\par
+\pard\plain\f1\fs14 <body>\par
+\pard\plain\f1\fs14 <?php if ($toast): ?><div class="toast <?= e($toast['type']) ?>" data-toast><?= e($toast['messa\par
+\pard\plain\f1\fs14 ge']) ?></div><?php endif; ?>\par
+\pard\plain\f1\fs14 <section class="auth-wrap">\par
+\pard\plain\f1\fs14     <form method="post" class="auth-card">\par
+\pard\plain\f1\fs14         <span class="eyebrow">Admin access</span>\par
+\pard\plain\f1\fs14         <h1>Register Admin</h1>\par
+\pard\plain\f1\fs14         <label>Name<input name="name" required></label>\par
+\pard\plain\f1\fs14         <label>Email<input type="email" name="email" required></label>\par
+\pard\plain\f1\fs14         <label>Password<input type="password" name="password" minlength="6" required></label>\par
+\pard\plain\f1\fs14         <label>Confirm Password<input type="password" name="confirm_password" minlength="6" req\par
+\pard\plain\f1\fs14 uired></label>\par
+\pard\plain\f1\fs14         <button class="btn btn-primary full">Create Admin</button>\par
+\pard\plain\f1\fs14         <p><a href="login.php">Already have admin access?</a> \u8226? <a href="../index.php">Back to \par
+\pard\plain\f1\fs14 site</a></p>\par
+\pard\plain\f1\fs14     </form>\par
+\pard\plain\f1\fs14 </section>\par
+\pard\plain\f1\fs14 <script src="../assets/js/app.js"></script>\par
+\pard\plain\f1\fs14 </body>\par
+\pard\plain\f1\fs14 </html>\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14  \par
+\page
+\pard\plain\f0\fs28\b admin/reports.php\par
+\pard\plain\f1\fs14 <?php\par
+\pard\plain\f1\fs14 $title = 'Reports';\par
+\pard\plain\f1\fs14 require_once __DIR__ . '/../includes/functions.php';\par
+\pard\plain\f1\fs14 require_admin();\par
+\pard\plain\f1\fs14 if (isset($_GET['export']) && $_GET['export']==='csv') \{\par
+\pard\plain\f1\fs14     if (ob_get_level() > 0) \{ ob_clean(); \}\par
+\pard\plain\f1\fs14     header('Content-Type: text/csv'); header('Content-Disposition: attachment; filename="bookin\par
+\pard\plain\f1\fs14 g-report.csv"');\par
+\pard\plain\f1\fs14     $out=fopen('php://output','w'); fputcsv($out,['Booking ID','User','Movie','Theater','Seat',\par
+\pard\plain\f1\fs14 'Amount','Status','Date']);\par
+\pard\plain\f1\fs14     $rows=$pdo->query('SELECT b.*,u.name user,m.title movie,t.name theater FROM bookings b JOIN\par
+\pard\plain\f1\fs14  users u ON u.id=b.user_id JOIN showtimes s ON s.id=b.showtime_id JOIN movies m ON m.id=s.movie\par
+\pard\plain\f1\fs14 _id JOIN theaters t ON t.id=s.theater_id')->fetchAll();\par
+\pard\plain\f1\fs14     foreach($rows as $r) fputcsv($out,[$r['id'],$r['user'],$r['movie'],$r['theater'],$r['seat_n\par
+\pard\plain\f1\fs14 umber'],$r['amount'],$r['status'],$r['created_at']]);\par
+\pard\plain\f1\fs14     exit;\par
+\pard\plain\f1\fs14 \}\par
+\pard\plain\f1\fs14 require_once __DIR__ . '/../includes/admin_header.php';\par
+\pard\plain\f1\fs14 $logs=$pdo->query('SELECT * FROM activity_logs ORDER BY created_at DESC LIMIT 30')->fetchAll();\par
+\pard\plain\f1\fs14 ?>\par
+\pard\plain\f1\fs14 <div class="glass-panel"><div class="section-head"><h2>Daily / Weekly / Monthly Reports</h2><di\par
+\pard\plain\f1\fs14 v><a class="btn btn-primary" href="?export=csv"><i class="fa-solid fa-file-excel"></i> Export E\par
+\pard\plain\f1\fs14 xcel CSV</a> <button class="btn btn-soft" onclick="window.print()"><i class="fa-solid fa-file-p\par
+\pard\plain\f1\fs14 df"></i> Export PDF</button></div></div><p class="muted">Use browser print to save the analytic\par
+\pard\plain\f1\fs14 s report as PDF. CSV opens directly in Excel.</p></div>\par
+\pard\plain\f1\fs14 <div class="glass-panel"><h2>Activity Logs & Admin Notifications</h2><div class="responsive-tab\par
+\pard\plain\f1\fs14 le"><table><thead><tr><th>Action</th><th>IP</th><th>Date</th></tr></thead><tbody><?php foreach(\par
+\pard\plain\f1\fs14 $logs as $l): ?><tr><td><?= e($l['action']) ?></td><td><?= e($l['ip_address']) ?></td><td><?= e\par
+\pard\plain\f1\fs14 ($l['created_at']) ?></td></tr><?php endforeach; ?></tbody></table></div></div>\par
+\pard\plain\f1\fs14 <?php require_once __DIR__ . '/../includes/admin_footer.php'; ?>\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14  \par
+\pard\plain\f0\fs28\b admin/showtimes.php\par
+\pard\plain\f1\fs14 <?php\par
+\pard\plain\f1\fs14 $title = 'Manage Show Timings';\par
+\pard\plain\f1\fs14 require_once __DIR__ . '/../includes/admin_header.php';\par
+\pard\plain\f1\fs14 if (isset($_GET['delete'])) \{ $pdo->prepare('DELETE FROM showtimes WHERE id=?')->execute([(int)\par
+\pard\plain\f1\fs14 $_GET['delete']]); redirect('showtimes.php'); \}\par
+\pard\plain\f1\fs14 if ($_SERVER['REQUEST_METHOD']==='POST') \{\par
+\pard\plain\f1\fs14     $pdo->prepare('INSERT INTO showtimes (movie_id,theater_id,screen_id,show_date,show_time,pri\par
+\pard\plain\f1\fs14 ce) VALUES (?,?,?,?,?,?)')->execute([$_POST['movie_id'],$_POST['theater_id'],$_POST['screen_id'\par
+\pard\plain\f1\fs14 ],$_POST['show_date'],$_POST['show_time'],$_POST['price']]);\par
+\page
+\pard\plain\f1\fs14     flash('success','Showtime added.'); redirect('showtimes.php');\par
+\pard\plain\f1\fs14 \}\par
+\pard\plain\f1\fs14 $movies=$pdo->query('SELECT id,title FROM movies ORDER BY title')->fetchAll(); $theaters=$pdo->\par
+\pard\plain\f1\fs14 query('SELECT id,name FROM theaters ORDER BY name')->fetchAll(); $screens=$pdo->query('SELECT i\par
+\pard\plain\f1\fs14 d,name FROM screens ORDER BY name')->fetchAll();\par
+\pard\plain\f1\fs14 $shows=$pdo->query('SELECT s.*,m.title movie,t.name theater,sc.name screen FROM showtimes s JOI\par
+\pard\plain\f1\fs14 N movies m ON m.id=s.movie_id JOIN theaters t ON t.id=s.theater_id JOIN screens sc ON sc.id=s.s\par
+\pard\plain\f1\fs14 creen_id ORDER BY show_date DESC')->fetchAll();\par
+\pard\plain\f1\fs14 ?>\par
+\pard\plain\f1\fs14 <div class="admin-grid"><form method="post" class="glass-panel form-grid"><h2>Add Showtime</h2>\par
+\pard\plain\f1\fs14 <label>Movie<select name="movie_id"><?php foreach($movies as $m): ?><option value="<?= (int)$m[\par
+\pard\plain\f1\fs14 'id'] ?>"><?= e($m['title']) ?></option><?php endforeach; ?></select></label><label>Theater<sel\par
+\pard\plain\f1\fs14 ect name="theater_id"><?php foreach($theaters as $t): ?><option value="<?= (int)$t['id'] ?>"><?\par
+\pard\plain\f1\fs14 = e($t['name']) ?></option><?php endforeach; ?></select></label><label>Screen<select name="scre\par
+\pard\plain\f1\fs14 en_id"><?php foreach($screens as $s): ?><option value="<?= (int)$s['id'] ?>"><?= e($s['name']) \par
+\pard\plain\f1\fs14 ?></option><?php endforeach; ?></select></label><label>Date<input type="date" name="show_date" \par
+\pard\plain\f1\fs14 value="<?= date('Y-m-d') ?>"></label><label>Time<input type="time" name="show_time" value="19:0\par
+\pard\plain\f1\fs14 0"></label><label>Price<input type="number" step=".01" name="price" value="12"></label><button \par
+\pard\plain\f1\fs14 class="btn btn-primary span-2">Add</button></form>\par
+\pard\plain\f1\fs14 <div class="glass-panel"><h2>Showtimes</h2><div class="responsive-table"><table><thead><tr><th>\par
+\pard\plain\f1\fs14 Movie</th><th>Theater</th><th>Screen</th><th>Date</th><th>Price</th><th></th></tr></thead><tbod\par
+\pard\plain\f1\fs14 y><?php foreach($shows as $s): ?><tr><td><?= e($s['movie']) ?></td><td><?= e($s['theater']) ?><\par
+\pard\plain\f1\fs14 /td><td><?= e($s['screen']) ?></td><td><?= e($s['show_date']) ?> <?= e($s['show_time']) ?></td>\par
+\pard\plain\f1\fs14 <td><?= money((float)$s['price']) ?></td><td><a class="btn btn-danger" href="?delete=<?= (int)$\par
+\pard\plain\f1\fs14 s['id'] ?>">Delete</a></td></tr><?php endforeach; ?></tbody></table></div></div></div>\par
+\pard\plain\f1\fs14 <?php require_once __DIR__ . '/../includes/admin_footer.php'; ?>\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14  \par
+\pard\plain\f0\fs28\b admin/theaters.php\par
+\pard\plain\f1\fs14 <?php\par
+\pard\plain\f1\fs14 $title = 'Manage Theaters';\par
+\pard\plain\f1\fs14 require_once __DIR__ . '/../includes/admin_header.php';\par
+\pard\plain\f1\fs14 if (isset($_GET['delete'])) \{ $pdo->prepare('DELETE FROM theaters WHERE id=?')->execute([(int)$\par
+\pard\plain\f1\fs14 _GET['delete']]); redirect('theaters.php'); \}\par
+\pard\plain\f1\fs14 $edit = null;\par
+\pard\plain\f1\fs14 if (isset($_GET['edit'])) \{ $stmt=$pdo->prepare('SELECT * FROM theaters WHERE id=?'); $stmt->ex\par
+\pard\plain\f1\fs14 ecute([(int)$_GET['edit']]); $edit=$stmt->fetch(); \}\par
+\pard\plain\f1\fs14 if (isset($_GET['delete_screen'])) \{ $pdo->prepare('DELETE FROM screens WHERE id=?')->execute([\par
+\pard\plain\f1\fs14 (int)$_GET['delete_screen']]); redirect('theaters.php'); \}\par
+\pard\plain\f1\fs14 if ($_SERVER['REQUEST_METHOD']==='POST') \{\par
+\pard\plain\f1\fs14     if (isset($_POST['screen_name'])) \{\par
+\pard\plain\f1\fs14         $pdo->prepare('INSERT INTO screens (theater_id, name, seat_capacity) VALUES (?,?,?)')->\par
+\pard\plain\f1\fs14 execute([$_POST['theater_id'],$_POST['screen_name'],$_POST['screen_capacity']]);\par
+\page
+\pard\plain\f1\fs14         flash('success','Screen saved.'); redirect('theaters.php');\par
+\pard\plain\f1\fs14     \} else \{\par
+\pard\plain\f1\fs14         if (!empty($_POST['id'])) $pdo->prepare('UPDATE theaters SET name=?, location=?, screen\par
+\pard\plain\f1\fs14 s=?, seat_capacity=? WHERE id=?')->execute([$_POST['name'],$_POST['location'],$_POST['screens']\par
+\pard\plain\f1\fs14 ,$_POST['seat_capacity'],$_POST['id']]);\par
+\pard\plain\f1\fs14         else $pdo->prepare('INSERT INTO theaters (name, location, screens, seat_capacity) VALUE\par
+\pard\plain\f1\fs14 S (?,?,?,?)')->execute([$_POST['name'],$_POST['location'],$_POST['screens'],$_POST['seat_capaci\par
+\pard\plain\f1\fs14 ty']]);\par
+\pard\plain\f1\fs14         flash('success','Theater saved.'); redirect('theaters.php');\par
+\pard\plain\f1\fs14     \}\par
+\pard\plain\f1\fs14 \}\par
+\pard\plain\f1\fs14 $theaters=$pdo->query('SELECT * FROM theaters')->fetchAll();\par
+\pard\plain\f1\fs14 $screens=$pdo->query('SELECT sc.*,t.name theater FROM screens sc JOIN theaters t ON t.id=sc.the\par
+\pard\plain\f1\fs14 ater_id ORDER BY t.name, sc.name')->fetchAll();\par
+\pard\plain\f1\fs14 ?>\par
+\pard\plain\f1\fs14 <div class="admin-grid"><form method="post" class="glass-panel form-grid"><h2><?= $edit ? 'Edit\par
+\pard\plain\f1\fs14  Theater' : 'Add Theater' ?></h2><input type="hidden" name="id" value="<?= e($edit['id'] ?? '')\par
+\pard\plain\f1\fs14  ?>"><label>Name<input name="name" value="<?= e($edit['name'] ?? '') ?>" required></label><labe\par
+\pard\plain\f1\fs14 l>Location<input name="location" value="<?= e($edit['location'] ?? '') ?>" required></label><la\par
+\pard\plain\f1\fs14 bel>Screens<input type="number" name="screens" value="<?= e($edit['screens'] ?? '2') ?>"></labe\par
+\pard\plain\f1\fs14 l><label>Seat Capacity<input type="number" name="seat_capacity" value="<?= e($edit['seat_capaci\par
+\pard\plain\f1\fs14 ty'] ?? '80') ?>"></label><button class="btn btn-primary span-2">Save</button></form>\par
+\pard\plain\f1\fs14 <form method="post" class="glass-panel form-grid"><h2>Add Screen</h2><label>Theater<select name\par
+\pard\plain\f1\fs14 ="theater_id"><?php foreach($theaters as $t): ?><option value="<?= (int)$t['id'] ?>"><?= e($t['\par
+\pard\plain\f1\fs14 name']) ?></option><?php endforeach; ?></select></label><label>Screen Name<input name="screen_n\par
+\pard\plain\f1\fs14 ame" required></label><label>Seat Capacity<input type="number" name="screen_capacity" value="80\par
+\pard\plain\f1\fs14 "></label><button class="btn btn-primary">Save Screen</button></form>\par
+\pard\plain\f1\fs14 <div class="glass-panel"><h2>Theaters</h2><div class="responsive-table"><table><thead><tr><th>N\par
+\pard\plain\f1\fs14 ame</th><th>Location</th><th>Screens</th><th>Capacity</th><th></th></tr></thead><tbody><?php fo\par
+\pard\plain\f1\fs14 reach($theaters as $t): ?><tr><td><?= e($t['name']) ?></td><td><?= e($t['location']) ?></td><td\par
+\pard\plain\f1\fs14 ><?= (int)$t['screens'] ?></td><td><?= (int)$t['seat_capacity'] ?></td><td><a class="btn btn-so\par
+\pard\plain\f1\fs14 ft" href="?edit=<?= (int)$t['id'] ?>">Edit</a> <a class="btn btn-danger" href="?delete=<?= (int\par
+\pard\plain\f1\fs14 )$t['id'] ?>">Delete</a></td></tr><?php endforeach; ?></tbody></table></div></div>\par
+\pard\plain\f1\fs14 <div class="glass-panel"><h2>Screens</h2><div class="responsive-table"><table><thead><tr><th>Th\par
+\pard\plain\f1\fs14 eater</th><th>Screen</th><th>Capacity</th><th></th></tr></thead><tbody><?php foreach($screens a\par
+\pard\plain\f1\fs14 s $s): ?><tr><td><?= e($s['theater']) ?></td><td><?= e($s['name']) ?></td><td><?= (int)$s['seat\par
+\pard\plain\f1\fs14 _capacity'] ?></td><td><a class="btn btn-danger" href="?delete_screen=<?= (int)$s['id'] ?>">Del\par
+\pard\plain\f1\fs14 ete</a></td></tr><?php endforeach; ?></tbody></table></div></div></div>\par
+\pard\plain\f1\fs14 <?php require_once __DIR__ . '/../includes/admin_footer.php'; ?>\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14  \par
+\page
+\pard\plain\f0\fs28\b admin/users.php\par
+\pard\plain\f1\fs14 <?php\par
+\pard\plain\f1\fs14 $title = 'Manage Users';\par
+\pard\plain\f1\fs14 require_once __DIR__ . '/../includes/admin_header.php';\par
+\pard\plain\f1\fs14 if (isset($_GET['toggle'])) \{\par
+\pard\plain\f1\fs14     $id = (int)$_GET['toggle'];\par
+\pard\plain\f1\fs14     $pdo->prepare('UPDATE users SET is_banned = 1 - is_banned WHERE id=?')->execute([$id]);\par
+\pard\plain\f1\fs14     flash('success', 'User status updated.');\par
+\pard\plain\f1\fs14     redirect('users.php');\par
+\pard\plain\f1\fs14 \}\par
+\pard\plain\f1\fs14 $users = $pdo->query('SELECT * FROM users ORDER BY created_at DESC')->fetchAll();\par
+\pard\plain\f1\fs14 ?>\par
+\pard\plain\f1\fs14 <div class="glass-panel"><div class="section-head"><h2>Users</h2><input class="table-search" pl\par
+\pard\plain\f1\fs14 aceholder="Search users"></div><div class="responsive-table"><table><thead><tr><th>Name</th><th\par
+\pard\plain\f1\fs14 >Email</th><th>Phone</th><th>Status</th><th></th></tr></thead><tbody>\par
+\pard\plain\f1\fs14 <?php foreach ($users as $u): ?><tr><td><?= e($u['name']) ?></td><td><?= e($u['email']) ?></td>\par
+\pard\plain\f1\fs14 <td><?= e($u['phone']) ?></td><td><span class="pill"><?= $u['is_banned'] ? 'Banned' : 'Active' \par
+\pard\plain\f1\fs14 ?></span></td><td><a class="btn btn-soft" href="?toggle=<?= (int)$u['id'] ?>"><?= $u['is_banned\par
+\pard\plain\f1\fs14 '] ? 'Unban' : 'Ban' ?></a></td></tr><?php endforeach; ?>\par
+\pard\plain\f1\fs14 </tbody></table></div></div>\par
+\pard\plain\f1\fs14 <?php require_once __DIR__ . '/../includes/admin_footer.php'; ?>\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14  \par
+\pard\plain\f0\fs28\b api/cancel-booking.php\par
+\pard\plain\f1\fs14 <?php\par
+\pard\plain\f1\fs14 require_once __DIR__ . '/../includes/functions.php';\par
+\pard\plain\f1\fs14 require_user();\par
+\pard\plain\f1\fs14 $id = (int)($_GET['id'] ?? 0);\par
+\pard\plain\f1\fs14 $stmt = $pdo->prepare("UPDATE bookings SET status='Cancelled' WHERE id=? AND user_id=?");\par
+\pard\plain\f1\fs14 $stmt->execute([$id, $_SESSION['user_id']]);\par
+\pard\plain\f1\fs14 flash('success', 'Booking cancelled.');\par
+\pard\plain\f1\fs14 redirect('../history.php');\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14  \par
+\pard\plain\f0\fs28\b api/favorite.php\par
+\pard\plain\f1\fs14 <?php\par
+\pard\plain\f1\fs14 require_once __DIR__ . '/../includes/functions.php';\par
+\pard\plain\f1\fs14 header('Content-Type: application/json');\par
+\pard\plain\f1\fs14 if (!is_logged_in()) \{\par
+\pard\plain\f1\fs14     http_response_code(401);\par
+\page
+\pard\plain\f1\fs14     echo json_encode(['message' => 'Login required']);\par
+\pard\plain\f1\fs14     exit;\par
+\pard\plain\f1\fs14 \}\par
+\pard\plain\f1\fs14 $movieId = (int)($_POST['movie_id'] ?? 0);\par
+\pard\plain\f1\fs14 $stmt = $pdo->prepare('SELECT id FROM favorites WHERE user_id=? AND movie_id=?');\par
+\pard\plain\f1\fs14 $stmt->execute([$_SESSION['user_id'], $movieId]);\par
+\pard\plain\f1\fs14 if ($row = $stmt->fetch()) \{\par
+\pard\plain\f1\fs14     $pdo->prepare('DELETE FROM favorites WHERE id=?')->execute([$row['id']]);\par
+\pard\plain\f1\fs14     echo json_encode(['message' => 'Removed from favorites']);\par
+\pard\plain\f1\fs14 \} else \{\par
+\pard\plain\f1\fs14     $pdo->prepare('INSERT INTO favorites (user_id, movie_id) VALUES (?, ?)')->execute([$_SESSIO\par
+\pard\plain\f1\fs14 N['user_id'], $movieId]);\par
+\pard\plain\f1\fs14     echo json_encode(['message' => 'Added to favorites']);\par
+\pard\plain\f1\fs14 \}\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14  \par
+\pard\plain\f0\fs28\b api/review.php\par
+\pard\plain\f1\fs14 <?php\par
+\pard\plain\f1\fs14 require_once __DIR__ . '/../includes/functions.php';\par
+\pard\plain\f1\fs14 require_user();\par
+\pard\plain\f1\fs14 $movieId = (int)($_POST['movie_id'] ?? 0);\par
+\pard\plain\f1\fs14 $rating = max(1, min(5, (int)($_POST['rating'] ?? 5)));\par
+\pard\plain\f1\fs14 $review = trim($_POST['review'] ?? '');\par
+\pard\plain\f1\fs14 if ($movieId && $review) \{\par
+\pard\plain\f1\fs14     $stmt = $pdo->prepare('INSERT INTO movie_reviews (movie_id, user_id, rating, review) VALUES\par
+\pard\plain\f1\fs14  (?, ?, ?, ?)');\par
+\pard\plain\f1\fs14     $stmt->execute([$movieId, $_SESSION['user_id'], $rating, $review]);\par
+\pard\plain\f1\fs14     flash('success', 'Review posted.');\par
+\pard\plain\f1\fs14 \}\par
+\pard\plain\f1\fs14 redirect('../movie.php?id=' . $movieId);\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14  \par
+\pard\plain\f0\fs28\b api/search-movies.php\par
+\pard\plain\f1\fs14 <?php\par
+\pard\plain\f1\fs14 require_once __DIR__ . '/../includes/functions.php';\par
+\pard\plain\f1\fs14 header('Content-Type: application/json');\par
+\pard\plain\f1\fs14 $q = '%' . trim($_GET['q'] ?? '') . '%';\par
+\pard\plain\f1\fs14 $genre = trim($_GET['genre'] ?? '');\par
+\pard\plain\f1\fs14 $language = trim($_GET['language'] ?? '');\par
+\pard\plain\f1\fs14 $sql = 'SELECT * FROM movies WHERE (title LIKE ? OR genre LIKE ? OR cast LIKE ? OR language LIK\par
+\pard\plain\f1\fs14 E ?)';\par
+\page
+\pard\plain\f1\fs14 $params = [$q, $q, $q, $q];\par
+\pard\plain\f1\fs14 if ($genre !== '') \{\par
+\pard\plain\f1\fs14     $sql .= ' AND genre = ?';\par
+\pard\plain\f1\fs14     $params[] = $genre;\par
+\pard\plain\f1\fs14 \}\par
+\pard\plain\f1\fs14 if ($language !== '') \{\par
+\pard\plain\f1\fs14     $sql .= ' AND language = ?';\par
+\pard\plain\f1\fs14     $params[] = $language;\par
+\pard\plain\f1\fs14 \}\par
+\pard\plain\f1\fs14 $sql .= ' ORDER BY status DESC, rating DESC';\par
+\pard\plain\f1\fs14 $stmt = $pdo->prepare($sql);\par
+\pard\plain\f1\fs14 $stmt->execute($params);\par
+\pard\plain\f1\fs14 $movies = $stmt->fetchAll();\par
+\pard\plain\f1\fs14 foreach ($movies as &$movie) \{\par
+\pard\plain\f1\fs14     $movie['poster'] = media_url($movie['poster'] ?? 'assets/img/poster-placeholder.svg');\par
+\pard\plain\f1\fs14     $movie['banner'] = media_url($movie['banner'] ?? 'assets/img/banner-placeholder.svg');\par
+\pard\plain\f1\fs14 \}\par
+\pard\plain\f1\fs14 echo json_encode($movies);\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14  \par
+\pard\plain\f0\fs28\b assets/css/style.css\par
+\pard\plain\f1\fs14 :root\{\par
+\pard\plain\f1\fs14   --bg:#050807;--bg-2:#08110f;--surface:rgba(12,24,22,.78);--surface-2:#0d1715;--surface-3:#111\par
+\pard\plain\f1\fs14 f1c;--text:#f4fff9;--muted:#8fa39c;--line:rgba(190,255,226,.12);--primary:#00e599;--secondary:#\par
+\pard\plain\f1\fs14 12d6ff;--accent:#b7ff4f;--danger:#ff5570;--ok:#00e599;--warn:#ffd166;--shadow:0 28px 90px rgba(\par
+\pard\plain\f1\fs14 0,0,0,.48);--mono:"SFMono-Regular","Cascadia Code","Consolas",monospace\par
+\pard\plain\f1\fs14 \}\par
+\pard\plain\f1\fs14 [data-theme=light]\{--bg:#f6fbf8;--bg-2:#eef8f3;--surface:rgba(255,255,255,.82);--surface-2:#fff\par
+\pard\plain\f1\fs14 ;--surface-3:#f2fbf6;--text:#0b1512;--muted:#5f716b;--line:rgba(8,34,26,.12);--shadow:0 24px 70\par
+\pard\plain\f1\fs14 px rgba(11,21,18,.12)\}\par
+\pard\plain\f1\fs14 *\{box-sizing:border-box\}body\{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--text);\par
+\pard\plain\f1\fs14 min-height:100vh;background:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-\par
+\pard\plain\f1\fs14 gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px),radial-gradient(circle at 50% -12%,r\par
+\pard\plain\f1\fs14 gba(0,229,153,.28),transparent 34%),radial-gradient(circle at 80% 18%,rgba(18,214,255,.16),tran\par
+\pard\plain\f1\fs14 sparent 28%),linear-gradient(180deg,var(--bg),var(--bg-2));background-size:48px 48px,48px 48px,\par
+\pard\plain\f1\fs14 100% 100%,100% 100%,100% 100%\}a\{color:inherit;text-decoration:none\}img\{max-width:100%;display:b\par
+\pard\plain\f1\fs14 lock\}main\{min-height:70vh\}\par
+\pard\plain\f1\fs14 .navbar\{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-\par
+\pard\plain\f1\fs14 between;padding:14px clamp(16px,5vw,72px);background:rgba(5,8,7,.74);backdrop-filter:blur(18px)\par
+\pard\plain\f1\fs14 ;border-bottom:1px solid var(--line)\}[data-theme=light] .navbar\{background:rgba(246,251,248,.78\par
+\pard\plain\f1\fs14 )\}.brand\{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:1.1rem\}.bran\par
+\pard\plain\f1\fs14 d i\{color:var(--primary);filter:drop-shadow(0 0 12px rgba(0,229,153,.55))\}.nav-links\{display:fl\par
+\pard\plain\f1\fs14 ex;align-items:center;gap:18px;color:var(--muted);font-size:.94rem\}.nav-links a:hover\{color:var\par
+\pard\plain\f1\fs14 (--text)\}\par
+\page
+\pard\plain\f1\fs14 .nav-toggle,.icon-btn\{display:none;border:1px solid var(--line);background:var(--surface);color\par
+\pard\plain\f1\fs14 :var(--text);border-radius:8px;padding:10px;cursor:pointer\}.icon-btn\{display:inline-grid;place-\par
+\pard\plain\f1\fs14 items:center\}.btn\{border:0;border-radius:8px;padding:11px 16px;font-weight:800;cursor:pointer;d\par
+\pard\plain\f1\fs14 isplay:inline-flex;align-items:center;justify-content:center;gap:9px;transition:.18s transform,\par
+\pard\plain\f1\fs14 .18s border-color,.18s box-shadow\}.btn:hover\{transform:translateY(-2px)\}.btn-primary\{background\par
+\pard\plain\f1\fs14 :linear-gradient(135deg,var(--primary),var(--secondary));color:#02110d;box-shadow:0 0 34px rgba\par
+\pard\plain\f1\fs14 (0,229,153,.22)\}.btn-soft,.btn-glass\{background:rgba(255,255,255,.03);border:1px solid var(--li\par
+\pard\plain\f1\fs14 ne);color:var(--text)\}.btn-soft:hover,.btn-glass:hover\{border-color:rgba(0,229,153,.45)\}.btn-da\par
+\pard\plain\f1\fs14 nger\{background:rgba(255,85,112,.12);color:#ff8fa1;border:1px solid rgba(255,85,112,.35)\}.full\{\par
+\pard\plain\f1\fs14 width:100%\}\par
+\pard\plain\f1\fs14 .hero\{min-height:calc(100vh - 70px);overflow:hidden;position:relative\}.hero:before\{content:"";p\par
+\pard\plain\f1\fs14 osition:absolute;inset:0;background:linear-gradient(180deg,transparent,rgba(0,0,0,.28));pointer\par
+\pard\plain\f1\fs14 -events:none;z-index:1\}.hero-slider\{display:flex;transition:transform .7s ease\}.hero-slide\{min-\par
+\pard\plain\f1\fs14 width:100%;min-height:calc(100vh - 70px);background-size:cover;background-position:center;displ\par
+\pard\plain\f1\fs14 ay:grid;grid-template-columns:minmax(0,1fr) minmax(330px,520px);align-items:center;gap:34px;pad\par
+\pard\plain\f1\fs14 ding:48px clamp(18px,7vw,100px);position:relative\}.hero-content\{max-width:760px;position:relati\par
+\pard\plain\f1\fs14 ve;z-index:2\}\par
+\pard\plain\f1\fs14 .eyebrow\{display:inline-flex;align-items:center;gap:8px;text-transform:uppercase;letter-spacing\par
+\pard\plain\f1\fs14 :.15em;color:var(--primary);font-size:.72rem;font-weight:900;font-family:var(--mono)\}.eyebrow:b\par
+\pard\plain\f1\fs14 efore\{content:"";width:8px;height:8px;border-radius:50%;background:var(--primary);box-shadow:0 \par
+\pard\plain\f1\fs14 0 18px var(--primary)\}.hero h1,.page-head h1,.auth-card h1\{font-size:clamp(2.7rem,7.5vw,6.4rem)\par
+\pard\plain\f1\fs14 ;line-height:.94;margin:14px 0;letter-spacing:-.04em\}.hero p,.page-head p\{font-size:1.08rem;col\par
+\pard\plain\f1\fs14 or:var(--muted);max-width:720px;line-height:1.7\}.hero-actions\{display:flex;gap:12px;flex-wrap:w\par
+\pard\plain\f1\fs14 rap;margin-top:26px\}\par
+\pard\plain\f1\fs14 .hero-terminal\{position:relative;z-index:2;background:rgba(4,10,9,.82);border:1px solid rgba(19\par
+\pard\plain\f1\fs14 0,255,226,.16);border-radius:8px;box-shadow:var(--shadow),0 0 80px rgba(0,229,153,.12);overflow\par
+\pard\plain\f1\fs14 :hidden\}.terminal-top\{display:flex;align-items:center;gap:7px;padding:12px 14px;border-bottom:1\par
+\pard\plain\f1\fs14 px solid var(--line);color:var(--muted);font-family:var(--mono);font-size:.78rem\}.terminal-dot\{\par
+\pard\plain\f1\fs14 width:9px;height:9px;border-radius:50%;background:#ff5570\}.terminal-dot:nth-child(2)\{background\par
+\pard\plain\f1\fs14 :#ffd166\}.terminal-dot:nth-child(3)\{background:var(--primary)\}.terminal-body\{padding:18px;font-\par
+\pard\plain\f1\fs14 family:var(--mono);font-size:.86rem;line-height:1.8;color:#b9f7db\}.terminal-body span\{color:var\par
+\pard\plain\f1\fs14 (--primary)\}.terminal-body b\{color:#fff;font-weight:700\}.terminal-body .dim\{color:#6f8981\}.term\par
+\pard\plain\f1\fs14 inal-meter\{height:8px;background:#10231e;border-radius:999px;overflow:hidden;margin:14px 0\}.ter\par
+\pard\plain\f1\fs14 minal-meter i\{display:block;width:76%;height:100%;background:linear-gradient(90deg,var(--primar\par
+\pard\plain\f1\fs14 y),var(--secondary))\}\par
+\pard\plain\f1\fs14 .section,.page-head\{padding:68px clamp(16px,5vw,72px)\}.narrow\{max-width:900px;margin:auto\}.alt-\par
+\pard\plain\f1\fs14 band\{background:rgba(0,229,153,.035);border-block:1px solid var(--line)\}.section-head\{display:f\par
+\pard\plain\f1\fs14 lex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px\}.section-head \par
+\pard\plain\f1\fs14 h1,.section-head h2\{margin:0;font-size:clamp(1.8rem,3.2vw,3rem);letter-spacing:-.035em\}\par
+\pard\plain\f1\fs14 .movie-grid\{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px\}.mo\par
+\pard\plain\f1\fs14 vie-card,.glass-panel,.auth-card,.stat-card,.showtime-card,.ticket,.upcoming\{background:linear-\par
+\pard\plain\f1\fs14 gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.02));border:1px solid var(--line);box-\par
+\pard\plain\f1\fs14 shadow:var(--shadow);backdrop-filter:blur(18px);border-radius:8px\}.movie-card\{overflow:hidden;t\par
+\pard\plain\f1\fs14 ransition:.2s;position:relative\}.movie-card:hover\{transform:translateY(-6px);border-color:rgba(\par
+\pard\plain\f1\fs14 0,229,153,.42)\}.movie-card img\{width:100%;height:330px;object-fit:cover;filter:saturate(.92) co\par
+\page
+\pard\plain\f1\fs14 ntrast(1.05)\}.movie-card-body\{padding:16px\}.movie-card-body h3\{margin:8px 0;letter-spacing:-.02\par
+\pard\plain\f1\fs14 em\}.movie-card-body span,.muted\{color:var(--muted)\}.rating\{color:var(--accent);margin:10px 0 14\par
+\pard\plain\f1\fs14 px;font-family:var(--mono)\}\par
+\pard\plain\f1\fs14 .carousel\{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px\}.upcom\par
+\pard\plain\f1\fs14 ing\{overflow:hidden\}.upcoming img\{height:150px;width:100%;object-fit:cover\}.upcoming div\{paddin\par
+\pard\plain\f1\fs14 g:14px;display:flex;justify-content:space-between;gap:12px\}.filters\{display:grid;grid-template-\par
+\pard\plain\f1\fs14 columns:2fr 1fr 1fr;gap:12px;margin-top:24px\}\par
+\pard\plain\f1\fs14 input,select,textarea\{width:100%;border:1px solid var(--line);background:var(--surface-2);color\par
+\pard\plain\f1\fs14 :var(--text);border-radius:8px;padding:13px 14px;font:inherit\}input:focus,select:focus,textarea\par
+\pard\plain\f1\fs14 :focus\{outline:1px solid rgba(0,229,153,.55);border-color:rgba(0,229,153,.55)\}textarea\{min-heig\par
+\pard\plain\f1\fs14 ht:110px;resize:vertical\}label\{display:grid;gap:8px;color:var(--muted);font-weight:700\}\par
+\pard\plain\f1\fs14 .auth-wrap\{min-height:calc(100vh - 80px);display:grid;place-items:center;padding:48px 16px\}.aut\par
+\pard\plain\f1\fs14 h-card\{width:min(480px,100%);padding:30px\}.auth-card.wide\{width:min(680px,100%)\}.auth-card h1\{f\par
+\pard\plain\f1\fs14 ont-size:2.4rem\}.auth-card form,.auth-card\{display:grid;gap:16px\}.auth-card p\{color:var(--muted\par
+\pard\plain\f1\fs14 );text-align:center\}\par
+\pard\plain\f1\fs14 .movie-detail-hero\{display:grid;grid-template-columns:270px 1fr;gap:34px;align-items:end;min-he\par
+\pard\plain\f1\fs14 ight:560px;background-size:cover;background-position:center;padding:80px clamp(16px,5vw,72px) 4\par
+\pard\plain\f1\fs14 8px\}.movie-detail-hero>img\{border-radius:8px;box-shadow:var(--shadow);height:410px;width:270px;\par
+\pard\plain\f1\fs14 object-fit:cover\}.movie-detail-hero h1\{font-size:clamp(2rem,5vw,4.2rem);margin:10px 0;letter-sp\par
+\pard\plain\f1\fs14 acing:-.04em\}.meta-row\{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0\}.meta-row span,.pill\{\par
+\pard\plain\f1\fs14 padding:8px 11px;border-radius:999px;background:rgba(0,229,153,.06);border:1px solid var(--line\par
+\pard\plain\f1\fs14 );color:var(--text);font-family:var(--mono);font-size:.82rem\}\par
+\pard\plain\f1\fs14 .two-col\{display:grid;grid-template-columns:1.1fr .9fr;gap:24px\}.showtime-list\{display:grid;gap\par
+\pard\plain\f1\fs14 :12px\}.showtime-card\{padding:16px;display:grid;gap:6px\}.showtime-card:hover\{border-color:rgba(0\par
+\pard\plain\f1\fs14 ,229,153,.42)\}.showtime-card span\{color:var(--muted)\}.review-form,.form-grid\{display:grid;gap:1\par
+\pard\plain\f1\fs14 4px\}.review\{border-top:1px solid var(--line);padding:14px 0\}\par
+\pard\plain\f1\fs14 .booking-layout\{display:grid;grid-template-columns:1fr 320px;gap:28px;padding:54px clamp(16px,5\par
+\pard\plain\f1\fs14 vw,72px)\}.seat-panel\{background:var(--surface);border:1px solid var(--line);border-radius:8px;p\par
+\pard\plain\f1\fs14 adding:24px\}.screen\{height:38px;border-radius:50%;border-top:5px solid var(--primary);text-alig\par
+\pard\plain\f1\fs14 n:center;color:var(--muted);margin:28px 0;font-family:var(--mono)\}.seats\{display:grid;grid-temp\par
+\pard\plain\f1\fs14 late-columns:repeat(10,1fr);gap:8px\}.seat\{aspect-ratio:1;border:1px solid var(--line);backgroun\par
+\pard\plain\f1\fs14 d:var(--surface-2);color:var(--text);border-radius:6px;cursor:pointer;font-size:.78rem;font-fam\par
+\pard\plain\f1\fs14 ily:var(--mono)\}.seat.selected\{background:linear-gradient(135deg,var(--primary),var(--secondary\par
+\pard\plain\f1\fs14 ));color:#02110d\}.seat.taken\{background:#16211e;color:#53655f;cursor:not-allowed\}.booking-summa\par
+\pard\plain\f1\fs14 ry\{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin\par
+\pard\plain\f1\fs14 -top:24px\}.booking-poster\{height:520px;width:100%;object-fit:cover;border-radius:8px\}\par
+\pard\plain\f1\fs14 .receipt-wrap\{display:grid;place-items:center;gap:18px;padding:60px 16px\}.ticket\{width:min(720p\par
+\pard\plain\f1\fs14 x,100%);padding:28px;display:grid;grid-template-columns:1fr auto;gap:20px\}.ticket dl\{grid-colum\par
+\pard\plain\f1\fs14 n:1/-1;display:grid;grid-template-columns:160px 1fr;gap:12px\}.ticket dt\{color:var(--muted)\}\par
+\pard\plain\f1\fs14 .footer\{padding:36px clamp(16px,5vw,72px);display:flex;justify-content:space-between;gap:24px;b\par
+\pard\plain\f1\fs14 order-top:1px solid var(--line);color:var(--muted);background:rgba(0,0,0,.18)\}.footer-grid\{disp\par
+\pard\plain\f1\fs14 lay:grid;gap:10px\}.toast\{position:fixed;top:88px;right:20px;z-index:60;padding:14px 18px;border\par
+\pard\plain\f1\fs14 -radius:8px;background:var(--surface-2);border:1px solid var(--line);box-shadow:var(--shadow)\}.\par
+\pard\plain\f1\fs14 toast.success\{border-color:rgba(0,229,153,.45)\}.toast.error\{border-color:rgba(255,85,112,.55)\}.\par
+\pard\plain\f1\fs14 loader\{position:fixed;inset:0;background:var(--bg);z-index:99;display:grid;place-items:center\}.\par
+\page
+\pard\plain\f1\fs14 loader:after\{content:"";width:46px;height:46px;border-radius:50%;border:4px solid var(--line);b\par
+\pard\plain\f1\fs14 order-top-color:var(--primary);animation:spin 1s linear infinite\}@keyframes spin\{to\{transform:r\par
+\pard\plain\f1\fs14 otate(360deg)\}\}.loader.hidden\{display:none\}\par
+\pard\plain\f1\fs14 .admin-body\{display:grid;grid-template-columns:260px 1fr\}.sidebar\{position:sticky;top:0;height:\par
+\pard\plain\f1\fs14 100vh;padding:20px;background:rgba(4,10,9,.86);border-right:1px solid var(--line);backdrop-filt\par
+\pard\plain\f1\fs14 er:blur(20px);display:flex;flex-direction:column;gap:8px\}.sidebar a\{padding:12px;border-radius:\par
+\pard\plain\f1\fs14 8px;color:var(--muted);display:flex;gap:12px;align-items:center\}.sidebar a:hover\{background:rgb\par
+\pard\plain\f1\fs14 a(0,229,153,.07);color:var(--text)\}.admin-main\{min-width:0;padding:22px\}.admin-topbar\{display:f\par
+\pard\plain\f1\fs14 lex;justify-content:space-between;align-items:center;margin-bottom:22px\}.stats-grid\{display:gri\par
+\pard\plain\f1\fs14 d;grid-template-columns:repeat(4,1fr);gap:16px\}.stat-card\{padding:20px;display:grid;gap:8px;pos\par
+\pard\plain\f1\fs14 ition:relative;overflow:hidden\}.stat-card:before\{content:"";position:absolute;inset:auto 0 0 0;\par
+\pard\plain\f1\fs14 height:2px;background:linear-gradient(90deg,var(--primary),transparent)\}.stat-card i\{font-size:\par
+\pard\plain\f1\fs14 1.5rem;color:var(--primary)\}.stat-card strong\{font-size:2rem;font-family:var(--mono)\}.stat-card\par
+\pard\plain\f1\fs14  span\{color:var(--muted)\}.chart-grid,.admin-grid\{display:grid;grid-template-columns:repeat(2,mi\par
+\pard\plain\f1\fs14 nmax(0,1fr));gap:18px;margin-top:18px\}.glass-panel\{padding:20px;min-width:0\}\par
+\pard\plain\f1\fs14 .responsive-table\{overflow:auto\}table\{width:100%;border-collapse:collapse;min-width:760px\}th,td\par
+\pard\plain\f1\fs14 \{text-align:left;padding:13px;border-bottom:1px solid var(--line)\}th\{color:var(--muted);font-si\par
+\pard\plain\f1\fs14 ze:.78rem;text-transform:uppercase;font-family:var(--mono)\}.span-2\{grid-column:1/-1\}.mobile-sid\par
+\pard\plain\f1\fs14 ebar\{display:none\}details\{background:var(--surface);border:1px solid var(--line);border-radius:\par
+\pard\plain\f1\fs14 8px;padding:16px;margin:12px 0\}summary\{font-weight:800;cursor:pointer\}\par
+\pard\plain\f1\fs14 @media(max-width:1000px)\{.hero-slide\{grid-template-columns:1fr\}.hero-terminal\{display:none\}\}@me\par
+\pard\plain\f1\fs14 dia(max-width:900px)\{.nav-toggle\{display:inline-grid\}.nav-links\{display:none;position:absolute;\par
+\pard\plain\f1\fs14 top:70px;left:16px;right:16px;background:var(--surface-2);border:1px solid var(--line);border-r\par
+\pard\plain\f1\fs14 adius:8px;padding:18px;flex-direction:column;align-items:stretch\}.nav-links.open\{display:flex\}.\par
+\pard\plain\f1\fs14 filters,.movie-detail-hero,.two-col,.booking-layout,.ticket,.admin-body,.chart-grid,.admin-grid\par
+\pard\plain\f1\fs14 \{grid-template-columns:1fr\}.movie-detail-hero>img\{width:190px;height:280px\}.booking-poster\{disp\par
+\pard\plain\f1\fs14 lay:none\}.footer\{flex-direction:column\}.stats-grid\{grid-template-columns:repeat(2,1fr)\}.sidebar\par
+\pard\plain\f1\fs14 \{position:fixed;z-index:40;transform:translateX(-105%);transition:.2s\}.sidebar.open\{transform:t\par
+\pard\plain\f1\fs14 ranslateX(0)\}.mobile-sidebar\{display:inline-grid\}.admin-main\{padding:16px\}.seats\{gap:5px\}.seat\{\par
+\pard\plain\f1\fs14 font-size:.65rem\}\}@media(max-width:560px)\{.stats-grid\{grid-template-columns:1fr\}.section,.page-\par
+\pard\plain\f1\fs14 head\{padding:42px 16px\}.hero-slide\{padding:42px 18px\}.ticket dl\{grid-template-columns:1fr\}.book\par
+\pard\plain\f1\fs14 ing-summary\{align-items:stretch\}.booking-summary .btn\{width:100%\}\}\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14 .profile-link,.profile-chip\{display:inline-grid;place-items:center;width:42px;height:42px;borde\par
+\pard\plain\f1\fs14 r-radius:50%;border:1px solid rgba(0,229,153,.36);background:rgba(0,229,153,.06);box-shadow:0 0\par
+\pard\plain\f1\fs14  24px rgba(0,229,153,.12);overflow:hidden;transition:.18s transform,.18s border-color\}\par
+\pard\plain\f1\fs14 .profile-link:hover,.profile-chip:hover\{transform:translateY(-2px);border-color:rgba(0,229,153,\par
+\pard\plain\f1\fs14 .72)\}\par
+\pard\plain\f1\fs14 .profile-link img,.profile-chip img\{width:100%;height:100%;border-radius:50%;object-fit:cover\}\par
+\pard\plain\f1\fs14 .profile-preview\{display:flex;align-items:center;gap:16px;padding:14px;border:1px solid var(--l\par
+\pard\plain\f1\fs14 ine);border-radius:8px;background:rgba(0,229,153,.035)\}\par
+\pard\plain\f1\fs14 .profile-preview img\{width:86px;height:86px;border-radius:50%;object-fit:cover;border:1px solid\par
+\pard\plain\f1\fs14  rgba(0,229,153,.38);box-shadow:0 0 32px rgba(0,229,153,.14)\}\par
+\pard\plain\f1\fs14 .profile-preview p\{margin:6px 0 0;text-align:left\}\par
+\pard\plain\f1\fs14 .admin-actions\{display:flex;align-items:center;gap:12px\}\par
+\page
+\pard\plain\f1\fs14 .profile-chip\{padding:0;color:var(--muted)\}\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14  \par
+\pard\plain\f0\fs28\b assets/img/avatar-placeholder.svg\par
+\pard\plain\f1\fs14 <svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300"><defs><l\par
+\pard\plain\f1\fs14 inearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#00e599"/><stop offset="1" s\par
+\pard\plain\f1\fs14 top-color="#12d6ff"/></linearGradient></defs><rect width="300" height="300" rx="150" fill="#050\par
+\pard\plain\f1\fs14 807"/><circle cx="150" cy="112" r="54" fill="url(#g)"/><path d="M62 252c16-58 50-86 88-86s72 28\par
+\pard\plain\f1\fs14  88 86" fill="url(#g)" opacity=".92"/><circle cx="150" cy="150" r="144" fill="none" stroke="#ba\par
+\pard\plain\f1\fs14 ffdf" stroke-opacity=".18" stroke-width="8"/></svg>\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14  \par
+\pard\plain\f0\fs28\b assets/img/banner-placeholder.svg\par
+\pard\plain\f1\fs14 <svg xmlns="http://www.w3.org/2000/svg" width="1400" height="650" viewBox="0 0 1400 650"><defs>\par
+\pard\plain\f1\fs14 <radialGradient id="r" cx=".52" cy="0" r=".8"><stop stop-color="#00e599" stop-opacity=".48"/><s\par
+\pard\plain\f1\fs14 top offset=".55" stop-color="#07110f" stop-opacity=".95"/><stop offset="1" stop-color="#050807"\par
+\pard\plain\f1\fs14 /></radialGradient><pattern id="p" width="48" height="48" patternUnits="userSpaceOnUse"><path d\par
+\pard\plain\f1\fs14 ="M48 0H0V48" fill="none" stroke="#ffffff" stroke-opacity=".055"/></pattern></defs><rect width=\par
+\pard\plain\f1\fs14 "1400" height="650" fill="url(#r)"/><rect width="1400" height="650" fill="url(#p)"/><path d="M8\par
+\pard\plain\f1\fs14 80 120h350v220H880z" fill="#081613" stroke="#baffdf" stroke-opacity=".16"/><path d="M910 170h23\par
+\pard\plain\f1\fs14 0M910 220h280M910 270h170" stroke="#00e599" stroke-width="10" stroke-linecap="round" opacity=".\par
+\pard\plain\f1\fs14 7"/><text x="90" y="345" fill="#f4fff9" font-family="Arial" font-size="78" font-weight="800">Pr\par
+\pard\plain\f1\fs14 emium Movie Night</text><text x="96" y="405" fill="#00e599" font-family="Consolas, monospace" f\par
+\pard\plain\f1\fs14 ont-size="26">BOOKING_NETWORK: ONLINE</text></svg>\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14  \par
+\pard\plain\f0\fs28\b assets/img/poster-placeholder.svg\par
+\pard\plain\f1\fs14 <svg xmlns="http://www.w3.org/2000/svg" width="500" height="750" viewBox="0 0 500 750"><defs><l\par
+\pard\plain\f1\fs14 inearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#00e599"/><stop offset="1" s\par
+\pard\plain\f1\fs14 top-color="#12d6ff"/></linearGradient><pattern id="p" width="34" height="34" patternUnits="user\par
+\pard\plain\f1\fs14 SpaceOnUse"><path d="M34 0H0V34" fill="none" stroke="#ffffff" stroke-opacity=".08"/></pattern><\par
+\pard\plain\f1\fs14 /defs><rect width="500" height="750" fill="#050807"/><rect width="500" height="750" fill="url(#\par
+\pard\plain\f1\fs14 p)"/><rect x="40" y="40" width="420" height="670" rx="10" fill="#0b1714" stroke="#baffdf" strok\par
+\pard\plain\f1\fs14 e-opacity=".18"/><rect x="70" y="70" width="360" height="6" fill="url(#g)"/><text x="250" y="36\par
+\pard\plain\f1\fs14 0" text-anchor="middle" fill="#f4fff9" font-family="Arial" font-size="48" font-weight="700">Sho\par
+\pard\plain\f1\fs14 wPulse</text><text x="250" y="410" text-anchor="middle" fill="#00e599" font-family="Consolas, m\par
+\pard\plain\f1\fs14 onospace" font-size="18">SHOWTIME ONLINE</text></svg>\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14  \par
+\page
+\pard\plain\f0\fs28\b assets/js/app.js\par
+\pard\plain\f1\fs14 const $ = (s, p = document) => p.querySelector(s);\par
+\pard\plain\f1\fs14 const $$ = (s, p = document) => [...p.querySelectorAll(s)];\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14 window.addEventListener('load', () => $('#loader')?.classList.add('hidden'));\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14 const savedTheme = localStorage.getItem('theme') || 'dark';\par
+\pard\plain\f1\fs14 document.documentElement.dataset.theme = savedTheme;\par
+\pard\plain\f1\fs14 $('#themeToggle')?.addEventListener('click', () => \{\par
+\pard\plain\f1\fs14   const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';\par
+\pard\plain\f1\fs14   document.documentElement.dataset.theme = next;\par
+\pard\plain\f1\fs14   localStorage.setItem('theme', next);\par
+\pard\plain\f1\fs14 \});\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14 $('[data-nav-toggle]')?.addEventListener('click', () => $('[data-nav-links]')?.classList.toggle\par
+\pard\plain\f1\fs14 ('open'));\par
+\pard\plain\f1\fs14 $('[data-sidebar-toggle]')?.addEventListener('click', () => $('.sidebar')?.classList.toggle('op\par
+\pard\plain\f1\fs14 en'));\par
+\pard\plain\f1\fs14 setTimeout(() => $('[data-toast]')?.remove(), 3500);\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14 const slider = $('[data-hero-slider]');\par
+\pard\plain\f1\fs14 if (slider && slider.children.length > 1) \{\par
+\pard\plain\f1\fs14   let index = 0;\par
+\pard\plain\f1\fs14   setInterval(() => \{\par
+\pard\plain\f1\fs14     index = (index + 1) % slider.children.length;\par
+\pard\plain\f1\fs14     slider.style.transform = `translateX(-$\{index * 100\}%)`;\par
+\pard\plain\f1\fs14   \}, 4800);\par
+\pard\plain\f1\fs14 \}\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14 async function loadMovies() \{\par
+\pard\plain\f1\fs14   const box = $('#movieResults');\par
+\pard\plain\f1\fs14   if (!box) return;\par
+\pard\plain\f1\fs14   box.innerHTML = '<p class="muted">Loading movies...</p>';\par
+\pard\plain\f1\fs14   const q = encodeURIComponent($('#movieSearch')?.value || '');\par
+\pard\plain\f1\fs14   const genre = encodeURIComponent($('#genreFilter')?.value || '');\par
+\pard\plain\f1\fs14   const language = encodeURIComponent($('#languageFilter')?.value || '');\par
+\pard\plain\f1\fs14   const res = await fetch(`api/search-movies.php?q=$\{q\}&genre=$\{genre\}&language=$\{language\}`);\par
+\pard\plain\f1\fs14   const movies = await res.json();\par
+\pard\plain\f1\fs14   box.innerHTML = movies.map(movie => `\par
+\pard\plain\f1\fs14     <article class="movie-card">\par
+\pard\plain\f1\fs14       <img src="$\{movie.poster\}" alt="$\{movie.title\}">\par
+\pard\plain\f1\fs14       <div class="movie-card-body">\par
+\pard\plain\f1\fs14         <span>$\{movie.genre\} \u8226? $\{movie.language\}</span>\par
+\pard\plain\f1\fs14         <h3>$\{movie.title\}</h3>\par
+\page
+\pard\plain\f1\fs14         <div class="rating"><i class="fa-solid fa-star"></i> $\{movie.rating\}/10</div>\par
+\pard\plain\f1\fs14         <a href="movie.php?id=$\{movie.id\}" class="btn btn-primary full">View Details</a>\par
+\pard\plain\f1\fs14       </div>\par
+\pard\plain\f1\fs14     </article>`).join('') || '<p class="muted">No movies found.</p>';\par
+\pard\plain\f1\fs14 \}\par
+\pard\plain\f1\fs14 ['movieSearch','genreFilter','languageFilter'].forEach(id => $('#' + id)?.addEventListener('inp\par
+\pard\plain\f1\fs14 ut', loadMovies));\par
+\pard\plain\f1\fs14 loadMovies();\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14 $$('[data-favorite]').forEach(btn => btn.addEventListener('click', async () => \{\par
+\pard\plain\f1\fs14   const body = new URLSearchParams(\{ movie_id: btn.dataset.favorite \});\par
+\pard\plain\f1\fs14   const res = await fetch('api/favorite.php', \{ method: 'POST', body \});\par
+\pard\plain\f1\fs14   const data = await res.json();\par
+\pard\plain\f1\fs14   alert(data.message);\par
+\pard\plain\f1\fs14 \}));\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14 const selected = new Set();\par
+\pard\plain\f1\fs14 const seatInput = $('#selectedSeats');\par
+\pard\plain\f1\fs14 $$('.seat:not(.taken)').forEach(seat => seat.addEventListener('click', () => \{\par
+\pard\plain\f1\fs14   const id = seat.dataset.seat;\par
+\pard\plain\f1\fs14   selected.has(id) ? selected.delete(id) : selected.add(id);\par
+\pard\plain\f1\fs14   seat.classList.toggle('selected');\par
+\pard\plain\f1\fs14   const seats = [...selected];\par
+\pard\plain\f1\fs14   if (seatInput) seatInput.value = seats.join(',');\par
+\pard\plain\f1\fs14   if ($('#seatText')) $('#seatText').textContent = seats.join(', ') || 'None';\par
+\pard\plain\f1\fs14   const price = Number($('#totalPrice')?.dataset.price || 0);\par
+\pard\plain\f1\fs14   if ($('#totalPrice')) $('#totalPrice').textContent = '$' + (price * seats.length).toFixed(2);\par
+\pard\plain\f1\fs14   if ($('#payBtn')) $('#payBtn').disabled = seats.length === 0;\par
+\pard\plain\f1\fs14 \}));\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14 if ($('#qrcode')) \{\par
+\pard\plain\f1\fs14   new QRCode($('#qrcode'), \{ text: $('#qrcode').dataset.ticket, width: 112, height: 112 \});\par
+\pard\plain\f1\fs14 \}\par
+\pard\plain\f1\fs14 $('#downloadTicket')?.addEventListener('click', () => \{\par
+\pard\plain\f1\fs14   const \{ jsPDF \} = window.jspdf;\par
+\pard\plain\f1\fs14   const doc = new jsPDF();\par
+\pard\plain\f1\fs14   doc.setFontSize(18);\par
+\pard\plain\f1\fs14   doc.text('ShowPulse Ticket Receipt', 16, 18);\par
+\pard\plain\f1\fs14   doc.setFontSize(11);\par
+\pard\plain\f1\fs14   doc.text($('#ticketReceipt').innerText, 16, 32);\par
+\pard\plain\f1\fs14   doc.save('showpulse-ticket.pdf');\par
+\pard\plain\f1\fs14 \});\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14 $$('[data-chart]').forEach(canvas => \{\par
+\pard\plain\f1\fs14   new Chart(canvas, \{\par
+\page
+\pard\plain\f1\fs14     type: canvas.dataset.chart,\par
+\pard\plain\f1\fs14     data: \{\par
+\pard\plain\f1\fs14       labels: JSON.parse(canvas.dataset.labels || '[]'),\par
+\pard\plain\f1\fs14       datasets: [\{ label: 'ShowPulse', data: JSON.parse(canvas.dataset.values || '[]'), borderC\par
+\pard\plain\f1\fs14 olor: '#00e599', backgroundColor: ['#00e599','#12d6ff','#b7ff4f','#ffd166','#ff5570'], tension:\par
+\pard\plain\f1\fs14  .35 \}]\par
+\pard\plain\f1\fs14     \},\par
+\pard\plain\f1\fs14     options: \{ responsive: true, plugins: \{ legend: \{ labels: \{ color: getComputedStyle(documen\par
+\pard\plain\f1\fs14 t.body).color \} \} \}, scales: canvas.dataset.chart === 'pie' ? \{\} : \{ x: \{ ticks: \{ color: '#94a\par
+\pard\plain\f1\fs14 3b8' \} \}, y: \{ ticks: \{ color: '#94a3b8' \} \} \} \}\par
+\pard\plain\f1\fs14   \});\par
+\pard\plain\f1\fs14 \});\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14 $$('.table-search').forEach(input => input.addEventListener('input', () => \{\par
+\pard\plain\f1\fs14   const table = input.closest('.glass-panel')?.querySelector('tbody');\par
+\pard\plain\f1\fs14   const term = input.value.toLowerCase();\par
+\pard\plain\f1\fs14   $$('tr', table).forEach(row => row.style.display = row.innerText.toLowerCase().includes(term)\par
+\pard\plain\f1\fs14  ? '' : 'none');\par
+\pard\plain\f1\fs14 \}));\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14  \par
+\pard\plain\f0\fs28\b database/add_profile_photos.sql\par
+\pard\plain\f1\fs14 USE movie_ticket_booking;\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14 ALTER TABLE users ADD COLUMN profile_photo VARCHAR(255) NULL AFTER password;\par
+\pard\plain\f1\fs14 ALTER TABLE admins ADD COLUMN profile_photo VARCHAR(255) NULL AFTER password;\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14  \par
+\pard\plain\f0\fs28\b database/movie_ticket_booking.sql\par
+\pard\plain\f1\fs14 CREATE DATABASE IF NOT EXISTS movie_ticket_booking CHARACTER SET utf8mb4 COLLATE utf8mb4_unicod\par
+\pard\plain\f1\fs14 e_ci;\par
+\pard\plain\f1\fs14 USE movie_ticket_booking;\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14 DROP TABLE IF EXISTS favorites, payments, bookings, notifications, movie_reviews, showtimes, se\par
+\pard\plain\f1\fs14 ats, screens, theaters, movies, analytics, activity_logs, users, admins;\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14 CREATE TABLE users (\par
+\pard\plain\f1\fs14   id INT AUTO_INCREMENT PRIMARY KEY,\par
+\pard\plain\f1\fs14   name VARCHAR(120) NOT NULL,\par
+\pard\plain\f1\fs14   email VARCHAR(160) NOT NULL UNIQUE,\par
+\pard\plain\f1\fs14   password VARCHAR(255) NOT NULL,\par
+\pard\plain\f1\fs14   profile_photo VARCHAR(255) NULL,\par
+\pard\plain\f1\fs14   phone VARCHAR(30),\par
+\page
+\pard\plain\f1\fs14   address TEXT,\par
+\pard\plain\f1\fs14   email_verified TINYINT(1) DEFAULT 0,\par
+\pard\plain\f1\fs14   is_banned TINYINT(1) DEFAULT 0,\par
+\pard\plain\f1\fs14   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP\par
+\pard\plain\f1\fs14 );\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14 CREATE TABLE admins (\par
+\pard\plain\f1\fs14   id INT AUTO_INCREMENT PRIMARY KEY,\par
+\pard\plain\f1\fs14   name VARCHAR(120) NOT NULL,\par
+\pard\plain\f1\fs14   email VARCHAR(160) NOT NULL UNIQUE,\par
+\pard\plain\f1\fs14   password VARCHAR(255) NOT NULL,\par
+\pard\plain\f1\fs14   profile_photo VARCHAR(255) NULL,\par
+\pard\plain\f1\fs14   role VARCHAR(60) DEFAULT 'Super Admin',\par
+\pard\plain\f1\fs14   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP\par
+\pard\plain\f1\fs14 );\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14 CREATE TABLE movies (\par
+\pard\plain\f1\fs14   id INT AUTO_INCREMENT PRIMARY KEY,\par
+\pard\plain\f1\fs14   title VARCHAR(180) NOT NULL,\par
+\pard\plain\f1\fs14   description TEXT NOT NULL,\par
+\pard\plain\f1\fs14   cast TEXT,\par
+\pard\plain\f1\fs14   duration INT NOT NULL,\par
+\pard\plain\f1\fs14   rating DECIMAL(3,1) DEFAULT 0,\par
+\pard\plain\f1\fs14   genre VARCHAR(80) NOT NULL,\par
+\pard\plain\f1\fs14   language VARCHAR(80) NOT NULL,\par
+\pard\plain\f1\fs14   release_date DATE NOT NULL,\par
+\pard\plain\f1\fs14   trailer_url VARCHAR(255),\par
+\pard\plain\f1\fs14   status ENUM('Now Showing','Upcoming') DEFAULT 'Now Showing',\par
+\pard\plain\f1\fs14   poster VARCHAR(255) DEFAULT 'assets/img/poster-placeholder.svg',\par
+\pard\plain\f1\fs14   banner VARCHAR(255) DEFAULT 'assets/img/banner-placeholder.svg',\par
+\pard\plain\f1\fs14   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP\par
+\pard\plain\f1\fs14 );\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14 CREATE TABLE theaters (\par
+\pard\plain\f1\fs14   id INT AUTO_INCREMENT PRIMARY KEY,\par
+\pard\plain\f1\fs14   name VARCHAR(160) NOT NULL,\par
+\pard\plain\f1\fs14   location VARCHAR(180) NOT NULL,\par
+\pard\plain\f1\fs14   screens INT DEFAULT 1,\par
+\pard\plain\f1\fs14   seat_capacity INT DEFAULT 80,\par
+\pard\plain\f1\fs14   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP\par
+\pard\plain\f1\fs14 );\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14 CREATE TABLE screens (\par
+\pard\plain\f1\fs14   id INT AUTO_INCREMENT PRIMARY KEY,\par
+\pard\plain\f1\fs14   theater_id INT NOT NULL,\par
+\page
+\pard\plain\f1\fs14   name VARCHAR(80) NOT NULL,\par
+\pard\plain\f1\fs14   seat_capacity INT DEFAULT 80,\par
+\pard\plain\f1\fs14   FOREIGN KEY (theater_id) REFERENCES theaters(id) ON DELETE CASCADE\par
+\pard\plain\f1\fs14 );\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14 CREATE TABLE seats (\par
+\pard\plain\f1\fs14   id INT AUTO_INCREMENT PRIMARY KEY,\par
+\pard\plain\f1\fs14   screen_id INT NOT NULL,\par
+\pard\plain\f1\fs14   seat_number VARCHAR(10) NOT NULL,\par
+\pard\plain\f1\fs14   seat_type VARCHAR(30) DEFAULT 'Regular',\par
+\pard\plain\f1\fs14   FOREIGN KEY (screen_id) REFERENCES screens(id) ON DELETE CASCADE\par
+\pard\plain\f1\fs14 );\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14 CREATE TABLE showtimes (\par
+\pard\plain\f1\fs14   id INT AUTO_INCREMENT PRIMARY KEY,\par
+\pard\plain\f1\fs14   movie_id INT NOT NULL,\par
+\pard\plain\f1\fs14   theater_id INT NOT NULL,\par
+\pard\plain\f1\fs14   screen_id INT NOT NULL,\par
+\pard\plain\f1\fs14   show_date DATE NOT NULL,\par
+\pard\plain\f1\fs14   show_time TIME NOT NULL,\par
+\pard\plain\f1\fs14   price DECIMAL(10,2) NOT NULL,\par
+\pard\plain\f1\fs14   FOREIGN KEY (movie_id) REFERENCES movies(id) ON DELETE CASCADE,\par
+\pard\plain\f1\fs14   FOREIGN KEY (theater_id) REFERENCES theaters(id) ON DELETE CASCADE,\par
+\pard\plain\f1\fs14   FOREIGN KEY (screen_id) REFERENCES screens(id) ON DELETE CASCADE\par
+\pard\plain\f1\fs14 );\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14 CREATE TABLE bookings (\par
+\pard\plain\f1\fs14   id INT AUTO_INCREMENT PRIMARY KEY,\par
+\pard\plain\f1\fs14   user_id INT NOT NULL,\par
+\pard\plain\f1\fs14   showtime_id INT NOT NULL,\par
+\pard\plain\f1\fs14   seat_number VARCHAR(10) NOT NULL,\par
+\pard\plain\f1\fs14   amount DECIMAL(10,2) NOT NULL,\par
+\pard\plain\f1\fs14   status ENUM('Confirmed','Paid','Cancelled') DEFAULT 'Confirmed',\par
+\pard\plain\f1\fs14   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,\par
+\pard\plain\f1\fs14   INDEX idx_show_seat (showtime_id, seat_number),\par
+\pard\plain\f1\fs14   FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,\par
+\pard\plain\f1\fs14   FOREIGN KEY (showtime_id) REFERENCES showtimes(id) ON DELETE CASCADE\par
+\pard\plain\f1\fs14 );\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14 CREATE TABLE payments (\par
+\pard\plain\f1\fs14   id INT AUTO_INCREMENT PRIMARY KEY,\par
+\pard\plain\f1\fs14   booking_id INT NOT NULL,\par
+\pard\plain\f1\fs14   transaction_id VARCHAR(80) NOT NULL,\par
+\pard\plain\f1\fs14   amount DECIMAL(10,2) NOT NULL,\par
+\pard\plain\f1\fs14   status ENUM('Pending','Success','Failed') DEFAULT 'Success',\par
+\page
+\pard\plain\f1\fs14   payment_method VARCHAR(80) DEFAULT 'Demo Pay',\par
+\pard\plain\f1\fs14   paid_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,\par
+\pard\plain\f1\fs14   FOREIGN KEY (booking_id) REFERENCES bookings(id) ON DELETE CASCADE\par
+\pard\plain\f1\fs14 );\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14 CREATE TABLE movie_reviews (\par
+\pard\plain\f1\fs14   id INT AUTO_INCREMENT PRIMARY KEY,\par
+\pard\plain\f1\fs14   movie_id INT NOT NULL,\par
+\pard\plain\f1\fs14   user_id INT NOT NULL,\par
+\pard\plain\f1\fs14   rating INT NOT NULL,\par
+\pard\plain\f1\fs14   review TEXT NOT NULL,\par
+\pard\plain\f1\fs14   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,\par
+\pard\plain\f1\fs14   FOREIGN KEY (movie_id) REFERENCES movies(id) ON DELETE CASCADE,\par
+\pard\plain\f1\fs14   FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE\par
+\pard\plain\f1\fs14 );\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14 CREATE TABLE notifications (\par
+\pard\plain\f1\fs14   id INT AUTO_INCREMENT PRIMARY KEY,\par
+\pard\plain\f1\fs14   user_id INT,\par
+\pard\plain\f1\fs14   message TEXT NOT NULL,\par
+\pard\plain\f1\fs14   type VARCHAR(50) DEFAULT 'info',\par
+\pard\plain\f1\fs14   is_read TINYINT(1) DEFAULT 0,\par
+\pard\plain\f1\fs14   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,\par
+\pard\plain\f1\fs14   FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE\par
+\pard\plain\f1\fs14 );\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14 CREATE TABLE analytics (\par
+\pard\plain\f1\fs14   id INT AUTO_INCREMENT PRIMARY KEY,\par
+\pard\plain\f1\fs14   metric_name VARCHAR(100) NOT NULL,\par
+\pard\plain\f1\fs14   metric_value DECIMAL(12,2) DEFAULT 0,\par
+\pard\plain\f1\fs14   metric_date DATE NULL\par
+\pard\plain\f1\fs14 );\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14 CREATE TABLE activity_logs (\par
+\pard\plain\f1\fs14   id INT AUTO_INCREMENT PRIMARY KEY,\par
+\pard\plain\f1\fs14   admin_id INT NULL,\par
+\pard\plain\f1\fs14   user_id INT NULL,\par
+\pard\plain\f1\fs14   action VARCHAR(255) NOT NULL,\par
+\pard\plain\f1\fs14   ip_address VARCHAR(80),\par
+\pard\plain\f1\fs14   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP\par
+\pard\plain\f1\fs14 );\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14 CREATE TABLE favorites (\par
+\pard\plain\f1\fs14   id INT AUTO_INCREMENT PRIMARY KEY,\par
+\pard\plain\f1\fs14   user_id INT NOT NULL,\par
+\page
+\pard\plain\f1\fs14   movie_id INT NOT NULL,\par
+\pard\plain\f1\fs14   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,\par
+\pard\plain\f1\fs14   UNIQUE KEY unique_favorite (user_id, movie_id),\par
+\pard\plain\f1\fs14   FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,\par
+\pard\plain\f1\fs14   FOREIGN KEY (movie_id) REFERENCES movies(id) ON DELETE CASCADE\par
+\pard\plain\f1\fs14 );\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14 INSERT INTO admins (name,email,password) VALUES\par
+\pard\plain\f1\fs14 ('Super Admin','admin@showpulse.test','$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2uheWG/\par
+\pard\plain\f1\fs14 igi');\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14 INSERT INTO users (name,email,password,phone,address,email_verified) VALUES\par
+\pard\plain\f1\fs14 ('Demo User','user@showpulse.test','$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2uheWG/igi\par
+\pard\plain\f1\fs14 ','555-0101','Demo Street',1),\par
+\pard\plain\f1\fs14 ('Ava Sharma','ava@example.com','$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2uheWG/igi','\par
+\pard\plain\f1\fs14 555-0199','Cinema Avenue',1);\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14 INSERT INTO movies (title,description,cast,duration,rating,genre,language,release_date,trailer_\par
+\pard\plain\f1\fs14 url,status,poster,banner) VALUES\par
+\pard\plain\f1\fs14 ('Neon Skyline','A detective follows encrypted clues through a rain-soaked future city where ev\par
+\pard\plain\f1\fs14 ery memory can be bought.','Maya Rao, Ethan Cole, Lin Wei',138,8.8,'Sci-Fi','English','2026-04-\par
+\pard\plain\f1\fs14 18','https://www.youtube.com/watch?v=dQw4w9WgXcQ','Now Showing','assets/img/poster-placeholder.\par
+\pard\plain\f1\fs14 svg','assets/img/banner-placeholder.svg'),\par
+\pard\plain\f1\fs14 ('Midnight Raaga','A gifted singer returns home for one final concert and repairs a family brok\par
+\pard\plain\f1\fs14 en by ambition.','Anika Menon, Ravi Kapoor',126,8.4,'Drama','Hindi','2026-03-22','https://www.y\par
+\pard\plain\f1\fs14 outube.com/watch?v=dQw4w9WgXcQ','Now Showing','assets/img/poster-placeholder.svg','assets/img/b\par
+\pard\plain\f1\fs14 anner-placeholder.svg'),\par
+\pard\plain\f1\fs14 ('The Last Orbit','A stranded crew must choose between survival and saving a planet they have n\par
+\pard\plain\f1\fs14 ever seen.','Noah West, Sara Khan',144,9.1,'Adventure','English','2026-05-01','https://www.yout\par
+\pard\plain\f1\fs14 ube.com/watch?v=dQw4w9WgXcQ','Now Showing','assets/img/poster-placeholder.svg','assets/img/bann\par
+\pard\plain\f1\fs14 er-placeholder.svg'),\par
+\pard\plain\f1\fs14 ('Velvet Heist','A stylish crew plans a museum robbery during the city film festival.','Iris St\par
+\pard\plain\f1\fs14 one, Kabir Anand',118,8.0,'Action','Tamil','2026-02-14','https://www.youtube.com/watch?v=dQw4w9\par
+\pard\plain\f1\fs14 WgXcQ','Now Showing','assets/img/poster-placeholder.svg','assets/img/banner-placeholder.svg'),\par
+\pard\plain\f1\fs14 ('Monsoon Letters','Two strangers exchange letters across one rainy season and discover a hidde\par
+\pard\plain\f1\fs14 n past.','Meera Iyer, Dev Patel',112,7.9,'Romance','Malayalam','2026-06-12','https://www.youtub\par
+\pard\plain\f1\fs14 e.com/watch?v=dQw4w9WgXcQ','Upcoming','assets/img/poster-placeholder.svg','assets/img/banner-pl\par
+\pard\plain\f1\fs14 aceholder.svg'),\par
+\pard\plain\f1\fs14 ('Quantum Kitchen','A chef accidentally opens time portals through recipes and has to fix dinne\par
+\pard\plain\f1\fs14 r before history burns.','Lena Park, Omar Diaz',104,8.2,'Comedy','English','2026-07-20','https:\par
+\pard\plain\f1\fs14 //www.youtube.com/watch?v=dQw4w9WgXcQ','Upcoming','assets/img/poster-placeholder.svg','assets/i\par
+\pard\plain\f1\fs14 mg/banner-placeholder.svg');\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14 INSERT INTO theaters (name,location,screens,seat_capacity) VALUES\par
+\pard\plain\f1\fs14 ('Galaxy Multiplex','Downtown',3,240),\par
+\page
+\pard\plain\f1\fs14 ('Aurora Cinemas','Uptown Mall',2,160),\par
+\pard\plain\f1\fs14 ('Majestic IMAX','Central Plaza',2,180);\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14 INSERT INTO screens (theater_id,name,seat_capacity) VALUES\par
+\pard\plain\f1\fs14 (1,'Screen 1',80),(1,'Screen 2',80),(1,'Screen 3',80),(2,'Gold Screen',80),(2,'Premier Screen',\par
+\pard\plain\f1\fs14 80),(3,'IMAX Hall',90),(3,'Classic Hall',90);\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14 INSERT INTO showtimes (movie_id,theater_id,screen_id,show_date,show_time,price) VALUES\par
+\pard\plain\f1\fs14 (1,1,1,CURDATE(),'10:30:00',10.00),(1,1,2,CURDATE(),'19:30:00',14.00),(2,2,4,CURDATE(),'18:00:0\par
+\pard\plain\f1\fs14 0',12.00),(3,3,6,CURDATE(),'21:00:00',16.00),(4,1,3,DATE_ADD(CURDATE(), INTERVAL 1 DAY),'16:30:\par
+\pard\plain\f1\fs14 00',11.00),(5,2,5,DATE_ADD(CURDATE(), INTERVAL 20 DAY),'19:00:00',13.00);\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14 INSERT INTO bookings (user_id,showtime_id,seat_number,amount,status) VALUES\par
+\pard\plain\f1\fs14 (1,1,'A1',10.00,'Paid'),(1,1,'A2',10.00,'Paid'),(2,2,'C5',14.00,'Paid'),(2,3,'D4',12.00,'Paid')\par
+\pard\plain\f1\fs14 ;\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14 INSERT INTO payments (booking_id,transaction_id,amount,status,payment_method) VALUES\par
+\pard\plain\f1\fs14 (1,'TXNDEMO001',10.00,'Success','Demo Pay'),(2,'TXNDEMO001',10.00,'Success','Demo Pay'),(3,'TXN\par
+\pard\plain\f1\fs14 DEMO002',14.00,'Success','Demo Pay'),(4,'TXNDEMO003',12.00,'Success','Demo Pay');\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14 INSERT INTO movie_reviews (movie_id,user_id,rating,review) VALUES\par
+\pard\plain\f1\fs14 (1,1,5,'Premium visuals and a fast booking experience.'),(3,2,5,'Loved the space scenes and sou\par
+\pard\plain\f1\fs14 nd design.');\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14 INSERT INTO notifications (user_id,message,type) VALUES\par
+\pard\plain\f1\fs14 (1,'Your booking for Neon Skyline is confirmed.','booking'),(2,'Welcome to ShowPulse.','info');\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14 INSERT INTO analytics (metric_name,metric_value) VALUES\par
+\pard\plain\f1\fs14 ('daily_revenue',46),('weekly_bookings',4),('occupancy_rate',38);\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14 INSERT INTO activity_logs (admin_id,user_id,action,ip_address) VALUES\par
+\pard\plain\f1\fs14 (1,NULL,'Seed database imported','127.0.0.1');\par
+\pard\plain\f1\fs14  \par
+\pard\plain\f1\fs14  \par
+\page
+}

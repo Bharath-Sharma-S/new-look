@@ -25,6 +25,14 @@ function is_admin_logged_in(): bool
 function require_user(): void
 {
     if (!is_logged_in()) {
+        $current = $_SERVER['REQUEST_URI'] ?? '';
+        if ($current && !str_contains($current, 'login.php')) {
+            $path = parse_url($current, PHP_URL_PATH) ?: '';
+            $query = parse_url($current, PHP_URL_QUERY);
+            $scriptDir = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '')), '/');
+            $relativePath = ltrim(str_starts_with($path, $scriptDir) ? substr($path, strlen($scriptDir)) : basename($path), '/');
+            $_SESSION['redirect_after_login'] = $relativePath . ($query ? '?' . $query : '');
+        }
         $_SESSION['toast'] = ['type' => 'error', 'message' => 'Please login to continue.'];
         redirect('login.php');
     }
@@ -70,7 +78,14 @@ function media_url(?string $path): string
     }
     $script = str_replace('\\', '/', $_SERVER['SCRIPT_NAME'] ?? '');
     $prefix = str_contains($script, '/admin/') ? '../' : '';
-    return $prefix . ltrim($path, '/');
+    $url = $prefix . ltrim($path, '/');
+    $file = __DIR__ . '/../' . ltrim($path, '/');
+
+    if (!str_contains($path, '?') && is_file($file)) {
+        $url .= '?v=' . filemtime($file);
+    }
+
+    return $url;
 }
 
 function ensure_profile_photo_columns(): void
@@ -111,9 +126,77 @@ function upload_image(string $field, string $folder): ?string
     return 'uploads/' . $folder . '/' . $name;
 }
 
-function money(float $amount): string
+function currency_options(): array
 {
-    return '$' . number_format($amount, 2);
+    return [
+        'INR' => ['label' => 'Indian Rupee', 'rate' => 1],
+        'USD' => ['label' => 'US Dollar', 'rate' => 0.012],
+        'EUR' => ['label' => 'Euro', 'rate' => 0.011],
+        'GBP' => ['label' => 'British Pound', 'rate' => 0.0095],
+    ];
+}
+
+function normalize_currency(?string $currency): string
+{
+    $currency = strtoupper(trim((string)$currency));
+    return array_key_exists($currency, currency_options()) ? $currency : 'INR';
+}
+
+function convert_currency(float $amount, string $currency = 'INR'): float
+{
+    $currency = normalize_currency($currency);
+    return $amount * currency_options()[$currency]['rate'];
+}
+
+function money(float $amount, string $currency = 'INR'): string
+{
+    $currency = normalize_currency($currency);
+    return $currency . ' ' . number_format($amount, 2);
+}
+
+function ensure_payment_currency_column(): void
+{
+    global $pdo;
+    $stmt = $pdo->prepare("SHOW COLUMNS FROM payments LIKE 'currency'");
+    $stmt->execute();
+
+    if (!$stmt->fetch()) {
+        $pdo->exec("ALTER TABLE payments ADD currency VARCHAR(3) NOT NULL DEFAULT 'INR' AFTER amount");
+    }
+}
+
+function refresh_expired_showtimes_for_movie(int $movieId): void
+{
+    global $pdo;
+    if ($movieId <= 0) {
+        return;
+    }
+
+    $activeStmt = $pdo->prepare('SELECT COUNT(*) FROM showtimes WHERE movie_id = ? AND show_date >= CURDATE()');
+    $activeStmt->execute([$movieId]);
+    if ((int)$activeStmt->fetchColumn() > 0) {
+        return;
+    }
+
+    $movieStmt = $pdo->prepare("SELECT status FROM movies WHERE id = ?");
+    $movieStmt->execute([$movieId]);
+    $movie = $movieStmt->fetch();
+    if (!$movie || ($movie['status'] ?? '') !== 'Now Showing') {
+        return;
+    }
+
+    $expiredStmt = $pdo->prepare('SELECT COUNT(*) FROM showtimes WHERE movie_id = ?');
+    $expiredStmt->execute([$movieId]);
+    if ((int)$expiredStmt->fetchColumn() === 0) {
+        return;
+    }
+
+    $updateStmt = $pdo->prepare(
+        'UPDATE showtimes
+         SET show_date = DATE_ADD(CURDATE(), INTERVAL MOD(id, 2) DAY)
+         WHERE movie_id = ? AND show_date < CURDATE()'
+    );
+    $updateStmt->execute([$movieId]);
 }
 
 function log_activity(string $action, ?int $adminId = null, ?int $userId = null): void

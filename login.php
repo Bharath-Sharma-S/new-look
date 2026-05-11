@@ -8,7 +8,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($userRow && (int)$userRow['is_banned'] === 0 && password_verify($_POST['password'] ?? '', $userRow['password'])) {
         $_SESSION['user_id'] = (int)$userRow['id'];
         log_activity('User login', null, (int)$userRow['id']);
-        redirect('index.php');
+        $redirectTo = $_SESSION['redirect_after_login'] ?? 'index.php';
+        unset($_SESSION['redirect_after_login']);
+        flash('success', 'Welcome back, ' . $userRow['name'] . '! You are logged in.');
+        redirect($redirectTo);
     }
     flash('error', 'Invalid credentials or account banned.');
 }
@@ -19,7 +22,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <label>Email<input type="email" name="email" required></label>
         <label>Password<input type="password" name="password" required></label>
         <button class="btn btn-primary full">Login</button>
-        <p><a href="forgot-password.php">Forgot password?</a> • <a href="register.php">Create account</a></p>
+        <p><a href="forgot-password.php">Forgot password?</a> &bull; <a href="register.php">Create account</a></p>
     </form>
 </section>
 <?php require_once 'includes/footer.php'; ?>
